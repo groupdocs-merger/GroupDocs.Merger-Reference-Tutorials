@@ -1,28 +1,33 @@
 ---
-date: 2026-08-15
-description: เรียนรู้วิธีรวม PDF ไปยัง PowerPoint ด้วย Java โดยใช้ GroupDocs.Merger,
-  รวมถึงการนำเข้า PDF ไปยัง PPTX, แปลงเอกสาร, และรวมสเปรดชีตอย่างมีประสิทธิภาพ.
+date: 2026-12-04
+description: เรียนรู้วิธีนำเข้า PDF เป็นสไลด์เข้าสู่ PowerPoint ด้วย Java ผ่าน GroupDocs.Merger
+  รวมถึงการแปลง PDF เป็น PPTX, การอัตโนมัติกระบวนการทำงาน PDF‑PowerPoint, และการรวมเอกสารอย่างมีประสิทธิภาพ
+images:
+- /java/document-import/og-image.png
 keywords:
-- merge pdf into powerpoint
-- import pdf into pptx
-- pdf to powerpoint java
-- convert pdf to pptx java
-lastmod: 2026-08-15
-og_description: รวม PDF ไปยัง PowerPoint ด้วย Java โดยใช้ GroupDocs.Merger. ค้นพบวิธีนำเข้า
-  PDF ไปยัง PPTX, จัดการไฟล์ขนาดใหญ่, และอัตโนมัติกระบวนการทำงานของเอกสารในไม่กี่วินาที.
+- import pdf as slides
+- batch convert pdf pptx
+- convert pdf pptx java
+- pdf to powerpoint code
+- automate pdf powerpoint
+lastmod: 2026-12-04
+og_description: นำเข้า PDF เป็นสไลด์เข้าสู่ PowerPoint ด้วย Java ผ่าน GroupDocs.Merger.
+  แปลง PDF เป็น PPTX, อัตโนมัติกระบวนการทำงาน PDF‑PowerPoint, และรวมไฟล์อย่างรวดเร็ว
 og_image_alt: Developer guide showing Java code that merges PDF pages into a PowerPoint
   presentation using GroupDocs.Merger
-og_title: รวม PDF ไปยัง PowerPoint ด้วย Java – GroupDocs.Merger
+og_title: นำเข้า PDF เป็นสไลด์เข้าสู่ PowerPoint ด้วย Java – GroupDocs.Merger
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-15'
-  description: Learn how to merge PDF into PowerPoint using Java with GroupDocs.Merger,
-    and also import PDF into PPTX, convert documents, and merge spreadsheets efficiently.
-  headline: Merge PDF into PowerPoint using Java – GroupDocs.Merger
+  dateModified: '2026-12-04'
+  description: Learn how to import PDF as slides into PowerPoint using Java with GroupDocs.Merger,
+    and also convert PDF to PPTX, automate PDF PowerPoint workflows, and merge documents
+    efficiently.
+  headline: Import PDF as slides into PowerPoint with Java – GroupDocs.Merger
   type: TechArticle
-- description: Learn how to merge PDF into PowerPoint using Java with GroupDocs.Merger,
-    and also import PDF into PPTX, convert documents, and merge spreadsheets efficiently.
-  name: Merge PDF into PowerPoint using Java – GroupDocs.Merger
+- description: Learn how to import PDF as slides into PowerPoint using Java with GroupDocs.Merger,
+    and also convert PDF to PPTX, automate PDF PowerPoint workflows, and merge documents
+    efficiently.
+  name: Import PDF as slides into PowerPoint with Java – GroupDocs.Merger
   steps:
   - name: set up the merger instance
     text: The `Merger` class is the entry point for all conversion and import operations.
@@ -31,13 +36,14 @@ schemas:
     text: You can either instantiate a brand‑new PowerPoint document or open an existing
       PPTX where the PDF pages will be added as slides.
   - name: perform the import
-    text: Call the `import` method, specifying the source pages and the target slide
+    text: The `import` method adds the selected PDF pages as slides to the PowerPoint
+      file. Call the `import` method, specifying the source pages and the target slide
       position. GroupDocs.Merger automatically converts each PDF page into a slide‑compatible
       image, applying the DPI and scaling options you provide.
   - name: save the result
     text: Write the updated PowerPoint file back to disk, or stream it directly to
       a client application for immediate download. > **Pro tip:** Use the `importOptions`
-      object to control image resolution (e.g., 300 DPI) and scaling for the best
+      object to control image resolution (e.g., 300 DPI) and scaling for the best
       visual quality on high‑resolution displays.
   type: HowTo
 - questions:
@@ -59,115 +65,110 @@ schemas:
     question: How do I handle very large PDFs without exhausting memory?
   type: FAQPage
 tags:
-- merge pdf into powerpoint
+- import pdf as slides
 - groupdocs.merger
 - java document conversion
-- pdf import
-- powerpoint automation
-title: รวม PDF ไปยัง PowerPoint ด้วย Java – GroupDocs.Merger
+- pdf to powerpoint
+- automation
+title: วิธีการนำเข้า PDF เป็นสไลด์เข้าสู่ PowerPoint ด้วย Java – GroupDocs.Merger
 type: docs
 url: /th/java/document-import/
 weight: 10
 ---
 
-# รวม PDF ไปยัง PowerPoint ด้วย Java – GroupDocs.Merger
+# วิธีนำเข้า PDF เป็นสไลด์เข้าสู่ PowerPoint ด้วย Java – GroupDocs.Merger
 
-หากคุณต้องการ **merge PDF into PowerPoint** อย่างอัตโนมัติ คุณมาถูกที่แล้ว ในคู่มือนี้เราจะอธิบายว่า GroupDocs.Merger for Java ช่วยให้คุณย้ายเนื้อหาจาก PDF ไปยังสไลด์ PowerPoint ได้โดยตรง พร้อมคงรูปแบบ, รูปภาพ, และกราฟิกเวกเตอร์ คุณยังจะได้เห็นว่า API เดียวกันสามารถนำเข้า PDF ไปยัง PPTX, แปลงประเภทเอกสารอื่น ๆ, และรวมสเปรดชีต—all โดยไม่ต้องออกจากระบบนิเวศของ Java
+หากคุณต้องการ **import PDF as slides** เข้าไปในชุดสไลด์ PowerPoint จาก Java คุณมาถูกที่แล้ว คู่มือฉบับนี้จะพาคุณผ่านการใช้ GroupDocs.Merger for Java เพื่อดึงหน้าของ PDF ไปยังสไลด์ PPTX โดยคงภาพ, เวกเตอร์, และเค้าโครงไว้เหมือนเดิม คุณยังจะเห็นว่า API เดียวกันช่วยให้คุณแปลง PDF PPTX เป็นชุดได้เป็นกลุ่ม, ทำงานอัตโนมัติของกระบวนการ PDF‑PowerPoint, และรวมสเปรดชีตโดยไม่ต้องออกจากระบบนิเวศของ Java
 
-## คำตอบด่วน
-- **ฉันสามารถนำเข้าอะไรได้บ้าง?** PDFs, Word docs, Excel files, and images can be imported into PowerPoint, Excel, or Word.  
-- **ไลบรารีใดจัดการเรื่องนี้?** GroupDocs.Merger for Java provides a simple API for all import operations.  
-- **ฉันต้องการไลเซนส์หรือไม่?** A temporary license works for testing; a full license is required for production.  
-- **ต้องการซอฟต์แวร์เพิ่มเติมหรือไม่?** Only Java 8+ and the GroupDocs.Merger JAR files.  
-- **การนำเข้าพื้นฐานใช้เวลานานเท่าไหร่?** Typically under a second for a standard‑size PDF.
+## คำตอบอย่างรวดเร็ว
+- **ฉันสามารถนำเข้าอะไรได้บ้าง?** PDF, เอกสาร Word, ไฟล์ Excel และรูปภาพสามารถนำเข้าไปยัง PowerPoint, Excel หรือ Word ได้  
+- **ไลบรารีใดจัดการเรื่องนี้?** GroupDocs.Merger for Java มี API ที่เรียบง่ายสำหรับการดำเนินการนำเข้าทั้งหมด  
+- **ฉันต้องการใบอนุญาตหรือไม่?** ใบอนุญาตชั่วคราวใช้ได้สำหรับการทดสอบ; ใบอนุญาตเต็มจำเป็นสำหรับการใช้งานจริง  
+- **ต้องการซอฟต์แวร์เพิ่มเติมหรือไม่?** เพียง Java 8+ และไฟล์ JAR ของ GroupDocs.Merger  
+- **การนำเข้าพื้นฐานใช้เวลานานเท่าไหร่?** โดยทั่วไปใช้เวลาน้อยกว่าวินาทีสำหรับ PDF ขนาดมาตรฐาน  
 
 ## “convert pdf to pptx” คืออะไร?
-เป็นกระบวนการที่ทำโดยอัตโนมัติในการแปลงไฟล์ PDF ให้เป็นงานนำเสนอ PowerPoint (PPTX) ด้วยโค้ด Java. GroupDocs.Merger แยกการจัดการไฟล์ระดับต่ำออก ทำให้คุณมุ่งเน้นที่ตรรกะธุรกิจแทนความซับซ้อนของรูปแบบไฟล์. ไลบรารีอ่านแต่ละหน้าของ PDF, แปลงเป็นภาพความละเอียดสูง, แล้วแทรกภาพนั้นเป็นสไลด์ใหม่, คงความเที่ยงตรงของภาพ.
+การแปลง PDF เป็น PPTX หมายถึงการแปลงแต่ละหน้าของเอกสาร PDF ให้เป็นสไลด์ภายในงานนำเสนอ PowerPoint โดยใช้โค้ด Java. GroupDocs.Merger อ่าน PDF, แปลงหน้าตเป็นภาพความละเอียดสูง, และแทรกเป็นสไลด์, คงเค้าโครง, ฟอนต์, และกราฟิกเวกเตอร์เพื่อให้ได้การแสดงผลที่ตรงตามภาพต้นฉบับ
 
 ## ทำไมต้องใช้ GroupDocs.Merger for Java?
-คุณสามารถ merge PDF into PowerPoint ด้วยการเรียกเดียวที่มีเอกสารอธิบายครบถ้วน เนื่องจาก API ถูกออกแบบให้เร็วและเชื่อถือได้ มันประมวลผล PDF ได้ถึง **500 pages** โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ และรองรับ **50+ input and output formats** — รวมถึง DOCX, XLSX, HTML, และประเภทภาพต่าง ๆ ไลบรารีทำงานบนระบบปฏิบัติการใด ๆ ที่รองรับ Java ทำให้เหมาะสำหรับการอัตโนมัติบนเซิร์ฟเวอร์, CI pipelines, และ micro‑services.
+คุณควรใช้ GroupDocs.Merger for Java เพราะมันให้ API เดียวที่มีประสิทธิภาพสูงซึ่งสามารถนำเข้า PDF ไปยัง PowerPoint, แปลงระหว่าง **50+** ฟอร์แมต, และจัดการไฟล์ได้ถึง **500 หน้า** โดยไม่ต้องโหลดเอกสารทั้งหมดเข้าสู่หน่วยความจำ, ทำให้เหมาะสำหรับการทำงานอัตโนมัติบนเซิร์ฟเวอร์และไมโครเซอร์วิส
 
 ## ข้อกำหนดเบื้องต้น
-- Java 8 หรือใหม่กว่า ติดตั้งบนเครื่องพัฒนา หรือเซิร์ฟเวอร์ build ของคุณ.  
-- GroupDocs.Merger for Java JAR เพิ่มเข้าไปในโปรเจกต์ของคุณ (ผ่าน Maven dependency หรือดาวน์โหลดโดยตรง).  
-- คีย์ไลเซนส์แบบชั่วคราวหรือเต็ม (ดูทรัพยากรด้านล่าง).
+- Java 8 หรือใหม่กว่า ติดตั้งบนเครื่องพัฒนาหรือเซิร์ฟเวอร์สำหรับการสร้าง  
+- GroupDocs.Merger for Java JAR เพิ่มเข้าไปในโปรเจกต์ของคุณ (ผ่านการพึ่งพา Maven หรือดาวน์โหลดโดยตรง)  
+- คีย์ใบอนุญาตชั่วคราวหรือเต็ม (ดูทรัพยากรด้านล่าง)
 
 ## คู่มือขั้นตอนต่อขั้นตอน
 
-### ขั้นตอนที่ 1: ตั้งค่าอินสแตนซ์ Merger
-คลาส `Merger` เป็นจุดเริ่มต้นสำหรับการแปลงและการนำเข้าทั้งหมด สร้างอินสแตนซ์และโหลด PDF ต้นฉบับที่คุณต้องการนำเข้า.
+### ขั้นตอนที่ 1: ตั้งค่าอินสแตนซ์ merger
+`Merger` คือคลาสหลักที่ประสานงานการนำเข้า, การแปลง, และการรวมทั้งหมดใน GroupDocs.Merger. สร้างอินสแตนซ์และโหลด PDF ต้นทางที่คุณต้องการนำเข้า
 
 ### ขั้นตอนที่ 2: เลือกไฟล์ PowerPoint ปลายทาง
-คุณสามารถสร้างเอกสาร PowerPoint ใหม่ทั้งหมด หรือเปิดไฟล์ PPTX ที่มีอยู่แล้วเพื่อเพิ่มหน้าของ PDF เป็นสไลด์.
+คุณสามารถสร้างเอกสาร PowerPoint ใหม่ทั้งหมดหรือเปิดไฟล์ PPTX ที่มีอยู่แล้วซึ่งหน้าของ PDF จะถูกเพิ่มเป็นสไลด์
 
-### ขั้นตอนที่ 3: ทำการนำเข้า
-เรียกเมธอด `import` โดยระบุหน้าต้นฉบับและตำแหน่งสไลด์เป้าหมาย GroupDocs.Merger จะทำการแปลงแต่ละหน้าของ PDF เป็นภาพที่เข้ากันได้กับสไลด์โดยอัตโนมัติ พร้อมใช้ตัวเลือก DPI และการสเกลที่คุณกำหนด.
+### ขั้นตอนที่ 3: ดำเนินการนำเข้า
+`ImportOptions` กำหนดวิธีการที่แต่ละหน้าของ PDF จะถูกแปลงเป็นสไลด์. เมธอด `import` จะเพิ่มหน้าที่เลือกของ PDF เป็นสไลด์ในไฟล์ PowerPoint. เรียกเมธอด `import` โดยระบุหน้าต้นทางและตำแหน่งสไลด์เป้าหมาย. GroupDocs.Merger จะทำการแปลงแต่ละหน้าของ PDF เป็นภาพที่เข้ากันได้กับสไลด์โดยอัตโนมัติ, ใช้การตั้งค่า DPI และการสเกลที่คุณกำหนด
 
 ### ขั้นตอนที่ 4: บันทึกผลลัพธ์
-เขียนไฟล์ PowerPoint ที่อัปเดตกลับไปยังดิสก์ หรือสตรีมโดยตรงไปยังแอปพลิเคชันลูกค้าเพื่อดาวน์โหลดทันที.
+เขียนไฟล์ PowerPoint ที่อัปเดตกลับไปยังดิสก์, หรือสตรีมโดยตรงไปยังแอปพลิเคชันไคลเอนต์เพื่อดาวน์โหลดทันที
 
-> **Pro tip:** ใช้วัตถุ `importOptions` เพื่อควบคุมความละเอียดของภาพ (เช่น 300 DPI) และการสเกลเพื่อคุณภาพภาพที่ดีที่สุดบนจอแสดงผลความละเอียดสูง.
+> **เคล็ดลับ:** ใช้วัตถุ `importOptions` เพื่อควบคุมความละเอียดของภาพ (เช่น 300 DPI) และการสเกลเพื่อคุณภาพภาพที่ดีที่สุดบนจอแสดงผลความละเอียดสูง
+
+## วิธีแปลง PDF PPTX เป็นชุดโดยใช้ Java?
+โหลดแต่ละ PDF ด้วยอินสแตนซ์ `Merger` เพียงหนึ่งตัว, ตั้งค่า `ImportOptions` ครั้งเดียว, และวนลูปผ่านรายการไฟล์ต้นทาง, เรียก `import` สำหรับแต่ละไฟล์. วิธีนี้ใช้วัตถุเดียวซ้ำ, ลดภาระหน่วยความจำ, และให้คุณประมวลผลหลายสิบไฟล์ PDF ในการทำงานครั้งเดียว—เหมาะสำหรับไพป์ไลน์เอกสารขนาดใหญ่
+
+## วิธีอัตโนมัติกระบวนการทำงาน PDF PowerPoint?
+รวม GroupDocs.Merger กับตัวจัดตารางงาน (เช่น Quartz) หรือไพป์ไลน์ CI/CD. หลังขั้นตอนนำเข้า, คุณสามารถอัปโหลดไฟล์ PPTX ที่สร้างขึ้นไปยังคลาวด์สตอเรจโดยอัตโนมัติ, ส่งการแจ้งเตือนทางอีเมล, หรือเรียกกระบวนการต่อเนื่อง. API สตรีมของไลบรารีรับประกันว่าหน้าแต่ละหน้าจะถูกปล่อยหลังการแปลง, ทำให้การใช้หน่วยความจำน้อยแม้กับ PDF ที่มีหลายร้อยหน้า
 
 ## ปัญหาทั่วไปและวิธีแก้
-คลาส `LoadOptions` ให้คุณระบุรหัสผ่านและพารามิเตอร์การโหลดอื่น ๆ สำหรับ PDF ที่เข้ารหัส.  
-คลาส `ImportOptions` ให้การตั้งค่าเช่น DPI และการสเกลสำหรับกระบวนการนำเข้า.
+`LoadOptions` class ให้คุณระบุรหัสผ่านและพารามิเตอร์การโหลดอื่น ๆ สำหรับ PDF ที่เข้ารหัส.  
+`ImportOptions` ให้การตั้งค่าเช่น DPI และการสเกลสำหรับกระบวนการนำเข้า.
 
-- **Missing images after import** – ตรวจสอบให้แน่ใจว่า PDF ไม่ได้เข้ารหัส; หากมีให้ส่งรหัสผ่านผ่าน `LoadOptions`.  
-- **Layout distortion** – เพิ่มค่าการตั้งค่า DPI ของ `importOptions` ให้ตรงกับขนาดสไลด์เป้าหมาย.  
-- **Performance bottlenecks on large PDFs** – ประมวลผลหน้าเป็นชุดและปล่อยทรัพยากรหลังจากแต่ละชุดด้วย `close()` เพื่อรักษาการใช้หน่วยความจำน้อย.  
-- **Add PDF pages as slides** – ใช้ฟีเจอร์ช่วงหน้าเพื่อเลือกหน้าที่ต้องการแปลงเป็นสไลด์ เช่น `importOptions.setPageNumbers(Arrays.asList(1,3,5))`.
+- **Missing images after import** – ตรวจสอบให้แน่ใจว่า PDF ไม่ได้ถูกเข้ารหัส; หากเป็นเช่นนั้นให้ใส่รหัสผ่านผ่าน `LoadOptions`  
+- **Layout distortion** – เพิ่มการตั้งค่า DPI ของ `ImportOptions` เพื่อให้ตรงกับขนาดสไลด์เป้าหมาย  
+- **Performance bottlenecks on large PDFs** – ประมวลผลหน้าเป็นชุดและปล่อยทรัพยากรหลังแต่ละชุดด้วย `close()` เพื่อรักษาการใช้หน่วยความจำให้ต่ำ  
+- **Add PDF pages as slides** – ใช้ฟีเจอร์ช่วงหน้าเพื่อเลือกหน้าที่ต้องการแปลงเป็นสไลด์อย่างแม่นยำ, เช่น `importOptions.setPageNumbers(Arrays.asList(1,3,5))`
 
-## บทเรียนที่พร้อมใช้งาน
-
-### [ฝัง OLE Objects ใน PowerPoint ด้วย Java และ GroupDocs.Merger](./embed-ole-object-ppt-java-groupdocs-merger/)
-เรียนรู้วิธีฝัง PDF และเอกสารอื่น ๆ ลงในสไลด์ PowerPoint อย่างราบรื่นด้วย Java และ GroupDocs.Merger. ปรับปรุงการนำเสนอของคุณได้อย่างง่ายดาย.
-
-### [ฝัง OLE Objects ในเอกสาร Word ด้วย GroupDocs.Merger for Java&#58; คู่มือครบวงจร](./embed-ole-objects-word-documents-groupdocs-java/)
-เรียนรู้วิธีฝัง OLE objects เช่น PDF ลงในเอกสาร Microsoft Word อย่างราบรื่นด้วย GroupDocs.Merger for Java. เพิ่มความโต้ตอบของเอกสารและทำให้กระบวนการทำงานเป็นระบบด้วยบทแนะนำขั้นตอนต่อขั้นตอนของเรา.
-
-### [วิธีนำเข้า OLE Object ไปยัง Excel ด้วย GroupDocs.Merger for Java&#58; คู่มือขั้นตอนต่อขั้นตอน](./import-ole-object-excel-groupdocs-merger-java/)
-เรียนรู้วิธีนำเข้า PDF เป็น OLE object ไปยังสเปรดชีต Excel อย่างราบรื่นด้วย GroupDocs.Merger for Java. ติดตามคู่มือครบวงจรนี้พร้อมตัวอย่างโค้ด.
+## บทเรียนที่มีให้
+- [ฝังวัตถุ OLE ใน PowerPoint ด้วย Java กับ GroupDocs.Merger](./embed-ole-object-ppt-java-groupdocs-merger/)
+- [ฝังวัตถุ OLE ในเอกสาร Word ด้วย GroupDocs.Merger for Java: คู่มือเชิงลึก](./embed-ole-objects-word-documents-groupdocs-java/)
+- [วิธีนำเข้าวัตถุ OLE ไปยัง Excel ด้วย GroupDocs.Merger for Java: คู่มือขั้นตอนโดยละเอียด](./import-ole-object-excel-groupdocs-merger-java/)
 
 ## แหล่งข้อมูลเพิ่มเติม
-
-- [GroupDocs.Merger for Java Documentation](https://docs.groupdocs.com/merger/java/)
-- [GroupDocs.Merger for Java API Reference](https://reference.groupdocs.com/merger/java/)
-- [Download GroupDocs.Merger for Java](https://releases.groupdocs.com/merger/java/)
-- [GroupDocs.Merger Forum](https://forum.groupdocs.com/c/merger)
-- [Free support](https://forum.groupdocs.com/)
-- [Temporary license](https://purchase.groupdocs.com/temporary-license/)
+- [เอกสาร GroupDocs.Merger for Java](https://docs.groupdocs.com/merger/java/)
+- [อ้างอิง API GroupDocs.Merger for Java](https://reference.groupdocs.com/merger/java/)
+- [ดาวน์โหลด GroupDocs.Merger for Java](https://releases.groupdocs.com/merger/java/)
+- [ฟอรั่ม GroupDocs.Merger](https://forum.groupdocs.com/c/merger)
+- [สนับสนุนฟรี](https://forum.groupdocs.com/)
+- [ใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
 
 ## คำถามที่พบบ่อย
-
 **Q: ฉันสามารถนำเข้าเฉพาะหน้าที่เลือกจาก PDF ได้หรือไม่?**  
-A: ใช่, คุณสามารถระบุช่วงหน้า หรืออาร์เรย์ของดัชนีหน้าเมื่อเรียกเมธอด import.
+A: ได้, คุณสามารถระบุช่วงหน้า หรืออาร์เรย์ของดัชนีหน้าเมื่อเรียกเมธอด import
 
-**Q: ไลบรารีรองรับ PDF ที่ป้องกันด้วยรหัสผ่านหรือไม่?**  
-A: แน่นอน. ให้รหัสผ่านเมื่อโหลดเอกสารต้นฉบับ, แล้วการนำเข้าจะดำเนินต่อได้ตามปกติ.
+**Q: ไลบรารีสนับสนุน PDF ที่มีการป้องกันด้วยรหัสผ่านหรือไม่?**  
+A: แน่นอน. ให้รหัสผ่านเมื่อโหลดเอกสารต้นทาง, แล้วการนำเข้าจะดำเนินต่อได้ตามปกติ
 
-**Q: สามารถ merge PDF หลายไฟล์เป็นไฟล์ PowerPoint เดียวในหนึ่งขั้นตอนได้หรือไม่?**  
-A: คุณสามารถวนลูปผ่านแต่ละ PDF, นำเข้าหน้าของมัน, และเพิ่มลงในอินสแตนซ์ PowerPoint เดียวโดยไม่ต้องเปิดไฟล์ใหม่.
+**Q: สามารถรวม PDF หลายไฟล์เป็นไฟล์ PowerPoint เดียวในหนึ่งการดำเนินการได้หรือไม่?**  
+A: คุณสามารถวนลูปผ่านแต่ละ PDF, นำเข้าหน้าของมัน, และต่อท้ายลงในอินสแตนซ์ PowerPoint เดียวโดยไม่ต้องเปิดไฟล์ใหม่
 
-**Q: หลังการนำเข้า ฉันสามารถส่งออกเป็นรูปแบบไฟล์อะไรได้บ้าง?**  
-A: นอกจาก PowerPoint (PPTX) แล้ว คุณสามารถส่งออกเป็น PDF, DOCX, XLSX, และรูปแบบอื่น ๆ อีกหลายรูปแบบที่ GroupDocs.Merger รองรับ.
+**Q: หลังการนำเข้า ฉันสามารถส่งออกเป็นฟอร์แมตไฟล์อะไรได้บ้าง?**  
+A: นอกจาก PowerPoint (PPTX), คุณสามารถส่งออกเป็น PDF, DOCX, XLSX, และฟอร์แมตอื่น ๆ อีกหลายรูปแบบที่ GroupDocs.Merger รองรับ
 
-**Q: จะจัดการกับ PDF ขนาดใหญ่มากโดยไม่ทำให้หน่วยความจำเต็มได้อย่างไร?**  
-A: ใช้ streaming API และประมวลผลหน้าเป็นชิ้นส่วน, ปล่อยแต่ละชิ้นส่วนก่อนย้ายไปยังชิ้นต่อไป.
+**Q: ฉันจะจัดการกับ PDF ขนาดใหญ่มากโดยไม่ทำให้หน่วยความจำเต็มได้อย่างไร?**  
+A: ใช้ API สตรีมและประมวลผลหน้าเป็นชิ้นส่วน, ปล่อยแต่ละชิ้นส่วนก่อนย้ายไปยังชิ้นต่อไป
 
-**Q: ฉันสามารถ merge PDF ไปยัง PowerPoint พร้อมคงแอนิเมชันได้หรือไม่?**  
-A: แอนิเมชันไม่เป็นส่วนของรูปแบบ PDF, ดังนั้นไม่สามารถถ่ายโอนได้. การนำเข้ามุ่งเน้นที่ความเที่ยงตรงของภาพ.
+**Q: ฉันสามารถรวม PDF เข้าไปใน PowerPoint พร้อมคงการเคลื่อนไหว (animation) ไว้ได้หรือไม่?**  
+A: การเคลื่อนไหวไม่ได้เป็นส่วนของฟอร์แมต PDF, ดังนั้นไม่สามารถถ่ายโอนได้. การนำเข้ามุ่งเน้นที่ความแม่นยำของภาพ
 
 **Q: GroupDocs.Merger รองรับการแปลงเอกสารในระดับ Java เช่น DOCX เป็น PPTX หรือไม่?**  
-A: ใช่, API เอกสารเดียวกันทำให้คุณแปลงหลายประเภทเอกสาร, รวมถึง DOCX, XLSX, และรูปภาพ, ไปเป็น PPTX.
+A: ใช่, API ที่รวมกันเดียวกันทำให้คุณแปลงเอกสารหลายประเภท, รวมถึง DOCX, XLSX, และรูปภาพ, ไปเป็น PPTX
 
----
-
-**อัปเดตล่าสุด:** 2026-08-15  
-**ทดสอบกับ:** GroupDocs.Merger for Java 23.12  
+**อัปเดตล่าสุด:** 2026-12-04  
+**ทดสอบด้วย:** GroupDocs.Merger for Java 23.12  
 **ผู้เขียน:** GroupDocs
 
 ## บทเรียนที่เกี่ยวข้อง
-
 - [แปลง PDF เป็น PPTX ด้วย Java – GroupDocs.Merger](/merger/java/document-import/)
-- [วิธีฝัง PDF ใน Excel ด้วย GroupDocs.Merger for Java - นำเข้า OLE Object – คู่มือขั้นตอนต่อขั้นตอน](/merger/java/document-import/import-ole-object-excel-groupdocs-merger-java/)
+- [วิธีฝัง PDF ใน Excel ด้วย GroupDocs.Merger for Java - นำเข้าวัตถุ OLE – คู่มือขั้นตอนโดยละเอียด](/merger/java/document-import/import-ole-object-excel-groupdocs-merger-java/)
 - [วิธีโหลด PDF จาก URL ด้วย GroupDocs.Merger for Java](/merger/java/document-loading/load-pdf-url-groupdocs-merger-java/)
