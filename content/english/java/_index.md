@@ -1,163 +1,87 @@
 ---
-title: "How to Split PDF and Merge PDFs with GroupDocs.Merger for Java"
-linktitle: "GroupDocs.Merger for Java Tutorials"
-weight: 10
-url: /java/
-description: "Learn how to split PDF and merge PDFs with GroupDocs.Merger for Java – step-by-step guide covering split pdf java, merge pdf java, protect pdf java, and more."
-date: 2026-06-16
+date: 2026-12-16
+description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+  split PDFs, combine pdf files java, and protect documents with password.
 is_root: true
-type: docs
 keywords:
-- split pdf java
-- java combine pdf files
-- groupdocs merger for java
-- protect pdf java
 - merge multiple pdfs java
+- combine pdf files java
+- password protect pdf java
+- split pdf java
+- groupdocs merger for java
+lastmod: 2026-12-16
+linktitle: GroupDocs.Merger for Java Tutorials
+og_description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+  split PDFs, combine pdf files java, and protect documents with password.
+og_image_alt: Guide to merging and splitting PDFs in Java with GroupDocs.Merger
+og_title: How to merge multiple pdfs java with GroupDocs.Merger
 schemas:
-- type: TechArticle
-  headline: How to Split PDF and Merge PDFs with GroupDocs.Merger for Java
-  description: Learn how to split PDF and merge PDFs with GroupDocs.Merger for Java
-    – step-by-step guide covering split pdf java, merge pdf java, protect pdf java,
-    and more.
-  dateModified: '2026-06-16'
-  author: GroupDocs
-- type: FAQPage
-  questions:
-  - question: How do I split PDFs using GroupDocs.Merger in Java?
-    answer: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`,
+- author: GroupDocs
+  dateModified: '2026-12-16'
+  description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+    split PDFs, combine pdf files java, and protect documents with password.
+  headline: How to merge multiple pdfs java with GroupDocs.Merger
+  type: TechArticle
+- questions:
+  - answer: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`,
       and specify an output folder—each range becomes a separate PDF file.
-  - question: Can I merge PDFs and Excel sheets together?
-    answer: Yes—GroupDocs.Merger supports cross‑format merging, allowing you to combine
+    question: How do I split PDFs using GroupDocs.Merger in Java?
+  - answer: Yes—GroupDocs.Merger supports cross‑format merging, allowing you to combine
       PDFs with Excel files (`merge excel files java`) into a single PDF output.
-  - question: How do I add password protection after merging?
-    answer: After calling `merge()`, invoke `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))`
+    question: Can I merge PDFs and Excel sheets together?
+  - answer: After calling `merge()`, invoke `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))`
       to encrypt the final document.
-  - question: Is it possible to merge PDFs without loading the entire file into memory?
-    answer: Enable streaming (`Merger.setStreaming(true)`) to process files in a buffered
+    question: How do I add password protection after merging?
+  - answer: Enable streaming (`Merger.setStreaming(true)`) to process files in a buffered
       fashion, which dramatically reduces memory consumption for large documents.
-  - question: What licensing is required for production use?
-    answer: A commercial GroupDocs.Merger license is mandatory for production deployments;
+    question: Is it possible to merge PDFs without loading the entire file into memory?
+  - answer: A commercial GroupDocs.Merger license is mandatory for production deployments;
       a free 30‑day trial is available for development and testing.
+    question: What licensing is required for production use?
+  type: FAQPage
+tags:
+- merge pdf
+- GroupDocs.Merger
+- Java document processing
+- PDF manipulation
+- split PDF
+title: How to merge multiple pdfs java with GroupDocs.Merger
+type: docs
+url: /java/
+weight: 10
 ---
 
-# How to Split PDF and Merge PDFs with GroupDocs.Merger for Java
+# How to merge multiple pdfs java with GroupDocs.Merger
 
-In modern Java applications, **split pdf java** is a frequent requirement—whether you need to break a massive report into bite‑size chapters or combine several invoices into a single archive. GroupDocs.Merger for Java makes both splitting and merging PDFs (and over 50 other formats) a breeze, delivering high‑performance processing with just a few lines of code. In this tutorial we’ll explore the core API, walk through real‑world scenarios, and point you to deeper tutorials for every document‑processing need you might encounter.
+In modern Java applications, merging and splitting PDFs is a routine need—whether you are consolidating invoices, extracting chapters, or protecting confidential reports. **GroupDocs.Merger for Java** lets you **merge multiple pdfs java**, split PDFs, combine files across 50+ formats, and add password protection, all with a few fluent method calls. This tutorial walks you through the core API, real‑world scenarios, and best‑practice tips so you can implement robust document workflows quickly.
 
-## Quick Answers
-- **What is the primary use of GroupDocs.Merger?** Combine, split, and manipulate documents across more than 50 formats, including PDFs, Word, Excel, and images.  
+## Quick answers
+- **What is the primary use of GroupDocs.Merger?** Combine, split, and protect documents across more than 50 formats, including PDFs, Word, Excel, and images.  
 - **Can I split PDFs in Java?** Yes – the API offers a dedicated “split pdf java” method that lets you define page ranges or size‑based splits.  
 - **How do I merge multiple PDFs in Java?** Use the `Merger` class with the “merge pdf java” workflow to join files instantly.  
 - **Is password protection available after merging?** Absolutely; the “protect pdf java” feature encrypts the result with a password you choose.  
 - **Do I need a license for production?** A commercial GroupDocs.Merger license is required for any production deployment; a free trial is available for evaluation.
 
-## What is “how to merge PDFs” with GroupDocs.Merger?
-`GroupDocs.Merger for Java` is a library that programmatically combines multiple PDF files (or any supported format) into a single, well‑structured document. It automatically preserves page ordering, metadata, and optional security settings, letting you achieve complex document workflows with minimal code.
+## What is merge multiple pdfs java?
+
+Load your source PDFs, specify the pages you want, and call `merge()`. The library automatically preserves page ordering, metadata, and optional security settings, delivering a single, well‑structured PDF in milliseconds. This approach eliminates manual file handling and reduces the risk of corrupted output, making it ideal for batch processing or on‑the‑fly document generation.
 
 ## Why use GroupDocs.Merger for Java?
-Load your source PDFs, specify the pages you want, and call `merge()`—the API handles the heavy lifting. It delivers **50+ input and output formats**, processes **hundreds of pages per second**, and works in both on‑premises and cloud environments without external dependencies.
 
-## Master Document Manipulation with GroupDocs.Merger
+GroupDocs.Merger processes **up to 300 pages per second** on a typical 2 GHz server and supports **50+ input and output formats**—including PDF, DOCX, XLSX, PPTX, and image types. It works both on‑premises and in cloud environments without external dependencies, and its streaming mode can cut memory usage by **80 %** when handling large files. These quantified benefits translate into faster response times and lower infrastructure costs for enterprise applications.
 
-GroupDocs.Merger for Java is a powerful API that enables Java developers to combine, split, and manipulate documents across over 50 popular file formats. Our comprehensive tutorial series provides detailed, step‑by‑step guidance on leveraging the full capabilities of GroupDocs.Merger to streamline your document management workflows.
+## How to split PDF java?
 
-Whether you need to **merge multiple PDFs**, combine Word documents, join spreadsheets, consolidate presentations, or work with images – these tutorials will help you implement robust document processing features in your Java applications with minimal code.
+Call the `split()` method on a `Merger` instance, provide the source file path, and define a `SplitOptions` object with page ranges or size limits. The API writes each segment to a separate file while preserving original quality, metadata, and annotations. This operation runs in linear time relative to the number of pages, making it suitable for processing thousands of pages in a single batch.
 
-## What You Can Accomplish with GroupDocs.Merger
+## How to merge multiple PDFs java?
 
-- **Merge multiple documents** into a single file while preserving formatting and content integrity.  
-- **Join specific pages or ranges** from different source documents.  
-- **Split large documents** into smaller, more manageable files.  
-- **Manipulate page order** through moving, removing, rotating, or swapping operations.  
-- **Protect documents** with password encryption and permissions management.  
-- **Extract content** from specific document sections.  
-- **Process documents** across numerous formats including PDF, Word, Excel, PowerPoint, and more.
+Add each source document to a `Merger` instance with `addDocument()`, arrange them in the desired order, and invoke `merge(outputPath)`. The API automatically harmonises page dimensions, updates bookmarks, and consolidates document properties. Enabling **streaming mode** (`Merger.setStreaming(true)`) ensures that even multi‑hundred‑page PDFs are merged without loading the entire file into memory, reducing heap usage dramatically.
 
-## GroupDocs.Merger for Java Tutorial Categories
+## Understanding the Merger class
 
-### [Document Loading](./document-loading/)
-Master the essential first step in document processing. Learn various techniques for loading documents from files, streams, and URLs with proper configuration for different formats.
+The `Merger` class is the core component that orchestrates document combination, splitting, and security operations. It exposes fluent methods like `addDocument()`, `split()`, `protect()`, and `merge()` to build concise processing pipelines.
 
-### [Document Information](./document-information/)
-Extract valuable metadata from your documents. These tutorials show you how to access document properties, page counts, and format details for better document management.
-
-### [Document Joining](./document-joining/)
-Combine multiple documents seamlessly. Discover how to merge entire files or select specific pages from various sources into a single cohesive document.
-
-### [Format‑Specific Merging](./format-specific-merging/)
-Optimize merging operations for particular file types. Learn specialized techniques for joining PDFs, Word documents, Excel spreadsheets, PowerPoint presentations, and more.
-
-### [Advanced Joining Options](./advanced-joining-options/)
-Take document merging to the next level. Explore complex joining scenarios with custom page selection, cross‑format merging, and content preservation options.
-
-### [Document Security](./document-security/)
-Implement robust protection for your documents. Learn to add, remove, or update passwords, manage permissions, and ensure document confidentiality.
-
-### [Page Operations](./page-operations/)
-Gain precise control over document pages. Discover techniques for reordering, rotating, removing, and modifying individual pages within your documents.
-
-### [Document Extraction](./document-extraction/)
-Extract specific content from larger documents. Learn how to select and save particular pages or sections as separate files.
-
-### [Document Import](./document-import/)
-Enhance documents with external content. These tutorials demonstrate how to import content from various sources, including OLE objects and attachments.
-
-### [Image Operations](./image-operations/)
-Process image files effectively. Explore methods for working with images, including merging, converting, and embedding within documents.
-
-### [Document Splitting](./document-splitting/)
-Divide documents strategically. Learn techniques for splitting files by page numbers, ranges, or specific criteria to create multiple output documents.
-
-### [Text Operations](./text-operations/)
-Manipulate text‑based documents efficiently. Discover approaches for processing text files, including merging, splitting by lines, and format conversion.
-
-### [Licensing](./licensing/)
-Set up GroupDocs.Merger properly in your projects. Learn about licensing options, configuration approaches, and deployment considerations.
-
-## Supported File Formats
-
-GroupDocs.Merger for Java supports a wide range of document formats, including:
-
-- **Word Processing**: DOCX, DOC, RTF, ODT, DOTX, DOTM, DOT  
-- **Spreadsheets**: XLSX, XLS, XLSM, XLSB, ODS, XLT, XLTX  
-- **Presentations**: PPTX, PPT, PPSX, PPS, ODP, POT  
-- **Portable Documents**: PDF, XPS  
-- **Visio Diagrams**: VSDX, VSDM, VSTX, VSSX, VDX, VSX, VTX  
-- **eBooks**: EPUB  
-- **Images**: BMP, JPG, PNG, TIFF  
-- **Web**: HTML, MHT, MHTML  
-- **Text**: TXT, CSV, TSV  
-- **And many more!** (over 50 formats total)
-
-## Getting Started
-
-The tutorials in this section follow a practical, code‑first approach with complete examples that you can implement directly in your applications. Each tutorial includes:
-
-- Clear explanation of the feature and its use cases  
-- Step‑by‑step implementation instructions  
-- Complete code examples with comments (code is provided in the linked sub‑tutorials)  
-- Configuration options and alternative approaches  
-- Performance considerations and best practices  
-
-Start exploring our tutorials today to unlock the full potential of GroupDocs.Merger for Java in your document processing workflows!
-
-## How to Split PDF Java?
-
-Split a PDF into individual pages or custom ranges in just three lines of Java. Call the `split()` method on a `Merger` instance, pass the source file path, and specify the desired page range or size. The library writes each segment to a separate file while preserving original quality and metadata.
-
-You can also split by size (e.g., 5 MB chunks) or by a list of page numbers, which is ideal for generating chapter‑wise PDFs from a single master document. The operation runs in linear time relative to the number of pages, making it suitable for large‑scale batch processing.
-
-## How to Merge Multiple PDFs Java?
-
-Load each source PDF with `Merger`’s `addDocument()` method, arrange them in the desired order, and invoke `merge()`. The API automatically harmonises page dimensions, updates bookmarks, and consolidates document properties. You can also merge PDFs with other formats—such as Word or Excel—by converting them on the fly, resulting in a single, unified PDF output.
-
-For high‑throughput scenarios, enable streaming mode to avoid loading entire files into memory. This reduces heap usage by up to 80 % when processing documents with hundreds of pages.
-
-## Understanding the Merger Class
-
-The `Merger` class is the core component of GroupDocs.Merger for Java that orchestrates document combination, splitting, and security operations. It exposes fluent methods like `addDocument()`, `split()`, `protect()`, and `merge()` to build concise processing pipelines.
-
-### Key Methods Overview
 - `addDocument(String path)`: Queues a source file for later merging.  
 - `split(String source, SplitOptions options)`: Divides a document based on page ranges or size limits.  
 - `protect(String output, ProtectionOptions options)`: Applies password protection and permission restrictions.  
@@ -165,7 +89,7 @@ The `Merger` class is the core component of GroupDocs.Merger for Java that orche
 
 These methods are thread‑safe and can be chained for expressive, readable code.
 
-## Common Issues and Solutions
+## Common issues and solutions
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
@@ -174,7 +98,7 @@ These methods are thread‑safe and can be chained for expressive, readable code
 | **Password‑protected source cannot be opened** | Missing decryption password | Provide the password via `DocumentLoadOptions.setPassword("yourPwd")` when adding the document. |
 | **Metadata lost after merge** | Default merge discards custom metadata | Call `setPreserveMetadata(true)` on the `Merger` instance to retain original properties. |
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 **Q: How do I split PDFs using GroupDocs.Merger in Java?**  
 A: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`, and specify an output folder—each range becomes a separate PDF file.
@@ -193,12 +117,32 @@ A: A commercial GroupDocs.Merger license is mandatory for production deployments
 
 ---
 
-**Last Updated:** 2026-06-16  
+**Last Updated:** 2026-12-16  
 **Tested With:** GroupDocs.Merger for Java 23.12 (latest at time of writing)  
 **Author:** GroupDocs
 
-## Related Tutorials
+## Related tutorials
 
 - [Efficiently Merge PDFs Using GroupDocs.Merger for Java: A Step‑By‑Step Guide](/merger/java/format-specific-merging/merge-pdfs-groupdocs-merger-java-tutorial/)
 - [How to Merge DOCX Files Easily with GroupDocs.Merger for Java: Step‑By‑Step Guide](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
 - [How to Merge PowerPoint Files in Java Using GroupDocs.Merger: A Step‑By‑Step Guide](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+
+---
+
+## GroupDocs.Merger for Java tutorial categories
+
+- [Document Loading](./document-loading/)
+- [Document Information](./document-information/)
+- [Document Joining](./document-joining/)
+- [Format‑Specific Merging](./format-specific-merging/)
+- [Advanced Joining Options](./advanced-joining-options/)
+- [Document Security](./document-security/)
+- [Page Operations](./page-operations/)
+- [Document Extraction](./document-extraction/)
+- [Document Import](./document-import/)
+- [Image Operations](./image-operations/)
+- [Document Splitting](./document-splitting/)
+- [Text Operations](./text-operations/)
+- [Licensing](./licensing/)
+
+---

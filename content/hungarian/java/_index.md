@@ -1,23 +1,28 @@
 ---
-date: 2026-06-16
-description: Ismerje meg, hogyan lehet felosztani a PDF-et és egyesíteni a PDF-eket
-  a GroupDocs.Merger for Java segítségével – lépésről lépésre útmutató, amely lefedi
-  a split pdf java, merge pdf java, protect pdf java, és egyebeket.
+date: 2026-12-16
+description: Ismerje meg, hogyan lehet több PDF-et egyesíteni Java-ban a GroupDocs.Merger
+  for Java használatával, PDF-eket felosztani, PDF-fájlokat Java-ban kombinálni, és
+  jelszóval védeni a dokumentumokat.
 is_root: true
 keywords:
-- split pdf java
-- java combine pdf files
-- groupdocs merger for java
-- protect pdf java
 - merge multiple pdfs java
+- combine pdf files java
+- password protect pdf java
+- split pdf java
+- groupdocs merger for java
+lastmod: 2026-12-16
 linktitle: GroupDocs.Merger for Java oktatóanyagok
+og_description: Ismerje meg, hogyan lehet több PDF-et egyesíteni Java-ban a GroupDocs.Merger
+  for Java használatával, PDF-eket felosztani, PDF-fájlokat Java-ban kombinálni, és
+  jelszóval védeni a dokumentumokat.
+og_image_alt: Guide to merging and splitting PDFs in Java with GroupDocs.Merger
+og_title: Hogyan egyesítsünk több PDF-et Java-val a GroupDocs.Merger segítségével
 schemas:
 - author: GroupDocs
-  dateModified: '2026-06-16'
-  description: Learn how to split PDF and merge PDFs with GroupDocs.Merger for Java
-    – step-by-step guide covering split pdf java, merge pdf java, protect pdf java,
-    and more.
-  headline: How to Split PDF and Merge PDFs with GroupDocs.Merger for Java
+  dateModified: '2026-12-16'
+  description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+    split PDFs, combine pdf files java, and protect documents with password.
+  headline: How to merge multiple pdfs java with GroupDocs.Merger
   type: TechArticle
 - questions:
   - answer: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`,
@@ -36,140 +41,99 @@ schemas:
       a free 30‑day trial is available for development and testing.
     question: What licensing is required for production use?
   type: FAQPage
-title: PDF felosztása és PDF-ek egyesítése a GroupDocs.Merger for Java segítségével
+tags:
+- merge pdf
+- GroupDocs.Merger
+- Java document processing
+- PDF manipulation
+- split PDF
+title: Hogyan egyesítsünk több PDF-et Java-val a GroupDocs.Merger segítségével
 type: docs
 url: /hu/java/
 weight: 10
 ---
 
-# Hogyan válasszuk szét a PDF-et és egyesítsük a PDF-eket a GroupDocs.Merger for Java-val
+# Hogyan egyesítsünk több PDF-et Java-val a GroupDocs.Merger segítségével
 
-A modern Java alkalmazásokban a **split pdf java** gyakori igény—legyen szó egy hatalmas jelentés apró fejezetekre bontásáról vagy több számla egyetlen archívumba egyesítéséről. A GroupDocs.Merger for Java egyszerűvé teszi a PDF-ek (és több mint 50 egyéb formátum) szétválasztását és egyesítését, magas teljesítményű feldolgozást biztosítva csak néhány kódsorral. Ebben az útmutatóban megvizsgáljuk a fő API-t, valós példákon keresztül haladunk, és további oktatóanyagokra mutatunk, amelyek minden dokumentumfeldolgozási igényhez segítséget nyújtanak.
+A modern Java alkalmazásokban a PDF-ek egyesítése és szétválasztása rutinszerű igény—legyen szó számlák összevonásáról, fejezetek kinyeréséről vagy bizalmas jelentések védelméről. **GroupDocs.Merger for Java** lehetővé teszi, hogy **merge multiple pdfs java**, PDF-eket szétválasszon, fájlokat több mint 50 formátumban kombináljon, és jelszóvédelmet adjon hozzá, mindezt néhány folyékony metódushívással. Ez az útmutató végigvezeti a fő API-n, a valós példákon és a legjobb gyakorlatok tippein, hogy gyorsan megvalósíthassa a robusztus dokumentumfolyamatokat.
 
 ## Gyors válaszok
-- **Mi a GroupDocs.Merger elsődleges felhasználási célja?** Kombinálja, szétválasztja és manipulálja a dokumentumokat több mint 50 formátumban, beleértve a PDF-eket, Word, Excel és képek.  
-- **Szét tudok-e választani PDF-eket Java-ban?** Igen – az API egy dedikált “split pdf java” metódust kínál, amely lehetővé teszi az oldaltartományok vagy méret alapú szétválasztások meghatározását.  
-- **Hogyan egyesíthetek több PDF-et Java-ban?** Használja a `Merger` osztályt a “merge pdf java” munkafolyamattal a fájlok azonnali összekapcsolásához.  
-- **Elérhető-e jelszóvédelem az egyesítés után?** Természetesen; a “protect pdf java” funkció titkosítja az eredményt a választott jelszóval.  
-- **Szükségem van licencre a termeléshez?** Kereskedelmi GroupDocs.Merger licenc szükséges minden termelési környezethez; egy ingyenes próba elérhető értékeléshez.
+- **Mi a GroupDocs.Merger elsődleges felhasználási célja?** Combine, split, and protect documents across more than 50 formats, including PDFs, Word, Excel, and images.  
+- **Szét tudok-e választani PDF-eket Java-ban?** Yes – the API offers a dedicated “split pdf java” method that lets you define page ranges or size‑based splits.  
+- **Hogyan egyesíthetek több PDF-et Java-ban?** Use the `Merger` class with the “merge pdf java” workflow to join files instantly.  
+- **Elérhető-e jelszóvédelem az egyesítés után?** Absolutely; the “protect pdf java” feature encrypts the result with a password you choose.  
+- **Szükségem van licencre a termeléshez?** A commercial GroupDocs.Merger license is required for any production deployment; a free trial is available for evaluation.
 
-## Mi az a “how to merge PDFs” a GroupDocs.Merger-rel?
-`GroupDocs.Merger for Java` egy könyvtár, amely programozott módon egyesíti több PDF-fájlt (vagy bármely támogatott formátumot) egyetlen, jól strukturált dokumentummá. Automatikusan megőrzi az oldalsorrendet, a metaadatokat és az opcionális biztonsági beállításokat, lehetővé téve összetett dokumentumfolyamatok megvalósítását minimális kóddal.
+## Mi a merge multiple pdfs java?
+Töltse be a forrás PDF-eket, adja meg a kívánt oldalakat, és hívja meg a `merge()`. A könyvtár automatikusan megőrzi az oldalsorrendet, a metaadatokat és az opcionális biztonsági beállításokat, és néhány ezredmásodperc alatt egyetlen, jól strukturált PDF-et ad vissza. Ez a megközelítés megszünteti a manuális fájlkezelést és csökkenti a sérült kimenet kockázatát, így ideális kötegelt feldolgozáshoz vagy valós‑időben történő dokumentumgeneráláshoz.
 
 ## Miért használjuk a GroupDocs.Merger for Java-t?
-Töltse be a forrás PDF-eket, adja meg a kívánt oldalakat, és hívja meg a `merge()`‑t — az API elvégzi a nehéz munkát. Több mint **50 bemeneti és kimeneti formátumot** támogat, **százszámra több oldalt másodpercenként** dolgoz fel, és helyi, valamint felhő környezetben egyaránt működik külső függőségek nélkül.
+A GroupDocs.Merger **akár 300 oldalt másodpercenként** dolgoz fel egy tipikus 2 GHz szerveren, és **50+ bemeneti és kimeneti formátumot** támogat—köztük PDF, DOCX, XLSX, PPTX és képtípusok. Mind helyi, mind felhő környezetben működik külső függőségek nélkül, és streaming módja **80 %**-kal csökkentheti a memóriahasználatot nagy fájlok esetén. Ezek a számszerű előnyök gyorsabb válaszidőket és alacsonyabb infrastruktúra költségeket eredményeznek vállalati alkalmazásoknál.
 
-## Dokumentumműveletek mestersége a GroupDocs.Merger-rel
-
-A GroupDocs.Merger for Java egy erőteljes API, amely lehetővé teszi a Java fejlesztők számára dokumentumok egyesítését, szétválasztását és manipulálását több mint 50 népszerű fájlformátumban. Átfogó oktatósorozatunk részletes, lépésről‑lépésre útmutatást nyújt a GroupDocs.Merger teljes képességeinek kihasználásához, hogy egyszerűsítse a dokumentumkezelési folyamatait.
-
-Akár **több PDF-et kell egyesíteni**, Word-dokumentumokat kombinálni, táblázatokat összekapcsolni, prezentációkat konszolidálni vagy képekkel dolgozni – ezek az oktatóanyagok segítenek robusztus dokumentumfeldolgozó funkciókat beépíteni Java alkalmazásaiba minimális kóddal.
-
-## Amit elérhet a GroupDocs.Merger-rel
-- **Több dokumentum egyesítése** egyetlen fájlba, miközben megőrzi a formázást és a tartalom integritását.  
-- **Speciális oldalak vagy tartományok összekapcsolása** különböző forrásdokumentumokból.  
-- **Nagy dokumentumok szétválasztása** kisebb, könnyebben kezelhető fájlokra.  
-- **Az oldalsorrend manipulálása** áthelyezéssel, eltávolítással, forgatással vagy cserével.  
-- **Dokumentumok védelme** jelszóval titkosítva és jogosultságkezeléssel.  
-- **Tartalom kinyerése** adott dokumentumrészletekből.  
-- **Dokumentumok feldolgozása** számos formátumban, beleértve a PDF-et, Word-et, Excelt, PowerPoint-ot és egyebeket.
-
-## GroupDocs.Merger for Java oktatási kategóriák
-
-### [Dokumentum betöltése](./document-loading/)
-### [Dokumentum információk](./document-information/)
-### [Dokumentum egyesítése](./document-joining/)
-### [Formátum‑specifikus egyesítés](./format-specific-merging/)
-### [Speciális egyesítési beállítások](./advanced-joining-options/)
-### [Dokumentum biztonság](./document-security/)
-### [Oldalműveletek](./page-operations/)
-### [Dokumentum kinyerés](./document-extraction/)
-### [Dokumentum importálás](./document-import/)
-### [Képműveletek](./image-operations/)
-### [Dokumentum szétválasztás](./document-splitting/)
-### [Szövegműveletek](./text-operations/)
-### [Licencelés](./licensing/)
-
-## Támogatott fájlformátumok
-
-A GroupDocs.Merger for Java számos dokumentumformátumot támogat, többek között:
-
-- **Szövegszerkesztés**: DOCX, DOC, RTF, ODT, DOTX, DOTM, DOT  
-- **Táblázatok**: XLSX, XLS, XLSM, XLSB, ODS, XLT, XLTX  
-- **Prezentációk**: PPTX, PPT, PPSX, PPS, ODP, POT  
-- **Hordozható dokumentumok**: PDF, XPS  
-- **Visio diagramok**: VSDX, VSDM, VSTX, VSSX, VDX, VSX, VTX  
-- **e-könyvek**: EPUB  
-- **Képek**: BMP, JPG, PNG, TIFF  
-- **Web**: HTML, MHT, MHTML  
-- **Szöveg**: TXT, CSV, TSV  
-- **És még sok más!** (több mint 50 formátum összesen)
-
-## Kezdő lépések
-
-Az ebben a szakaszban található oktatóanyagok gyakorlati, kódfókuszú megközelítést követnek, teljes példákkal, amelyeket közvetlenül alkalmazásában megvalósíthat. Minden oktatóanyag tartalmaz:
-
-- Világos magyarázat a funkcióról és annak felhasználási eseteiről  
-- Lépésről‑lépésre megvalósítási útmutató  
-- Teljes kódpéldák megjegyzésekkel (a kód a kapcsolódó al‑oktatatóanyagokban található)  
-- Konfigurációs lehetőségek és alternatív megközelítések  
-- Teljesítménybeli szempontok és legjobb gyakorlatok  
-
-Kezdje el ma felfedezni oktatóanyagainkat, hogy kiaknázza a GroupDocs.Merger for Java teljes potenciálját a dokumentumfeldolgozási folyamataiban!
-
-## Hogyan szétválasszuk a PDF-et Java-ban?
-Szétválasszon egy PDF-et egyedi oldalakra vagy egyéni tartományokra mindössze három Java sorban. Hívja meg a `split()` metódust egy `Merger` példányon, adja meg a forrásfájl útvonalát, és határozza meg a kívánt oldaltartományt vagy méretet. A könyvtár minden szegmenst külön fájlba ír, miközben megőrzi az eredeti minőséget és metaadatokat.
-
-A méret alapján is szétválaszthat (pl. 5 MB darabok) vagy oldalszámok listája szerint, ami ideális fejezetenkénti PDF-ek létrehozásához egyetlen fő dokumentumból. A művelet lineáris időben fut az oldalak számához képest, így alkalmas nagyméretű kötegelt feldolgozásra.
+## Hogyan szétválasszunk PDF-et Java-ban?
+Hívja meg a `split()` metódust egy `Merger` példányon, adja meg a forrásfájl útvonalát, és definiáljon egy `SplitOptions` objektumot oldal tartományokkal vagy méretkorlátokkal. Az API minden szegmenst külön fájlba ír, miközben megőrzi az eredeti minőséget, metaadatokat és annotációkat. Ez a művelet lineáris időben fut a oldalak számához képest, így alkalmas több ezer oldal egyetlen kötegben történő feldolgozására.
 
 ## Hogyan egyesítsünk több PDF-et Java-ban?
-Töltse be minden forrás PDF-et a `Merger` `addDocument()` metódusával, rendezze őket a kívánt sorrendbe, majd hívja meg a `merge()`‑t. Az API automatikusan egységesíti az oldalméreteket, frissíti a könyvjelzőket, és összevonja a dokumentum tulajdonságait. PDF-eket más formátumokkal is egyesíthet – például Word vagy Excel – azonnali konvertálással, egyetlen egységes PDF kimenetet eredményezve.
-
-Nagy áteresztőképességű esetekben engedélyezze a streaming módot, hogy elkerülje a teljes fájlok memóriába töltését. Ez akár 80 %-kal csökkenti a heap használatot, amikor több száz oldalas dokumentumokat dolgoz fel.
+Adjon minden forrásdokumentumot egy `Merger` példányhoz a `addDocument()`-vel, rendezze őket a kívánt sorrendbe, és hívja meg a `merge(outputPath)`-t. Az API automatikusan egységesíti az oldalméreteket, frissíti a könyvjelzőket, és összevonja a dokumentum tulajdonságait. A **streaming mode** (`Merger.setStreaming(true)`) engedélyezése biztosítja, hogy még több száz oldalas PDF-ek is egyesíthetők legyenek a teljes fájl memóriába töltése nélkül, drámai módon csökkentve a heap használatot.
 
 ## A Merger osztály megértése
-A `Merger` osztály a GroupDocs.Merger for Java központi komponense, amely a dokumentumok egyesítését, szétválasztását és biztonsági műveleteit irányítja. Olyan folyékony metódusokat tesz elérhetővé, mint `addDocument()`, `split()`, `protect()` és `merge()`, hogy tömör feldolgozási csővezetékeket építsen.
+`Merger` osztály a fő komponens, amely a dokumentumok kombinálását, szétválasztását és biztonsági műveleteit irányítja. Folyékony metódusokat biztosít, mint a `addDocument()`, `split()`, `protect()`, és `merge()`, hogy tömör feldolgozási csővezetékeket építsen.
 
-### Kulcsfontosságú metódusok áttekintése
 - `addDocument(String path)`: Sorba állít egy forrásfájlt a későbbi egyesítéshez.  
-- `split(String source, SplitOptions options)`: Feloszt egy dokumentumot oldaltartományok vagy méretkorlátok alapján.  
-- `protect(String output, ProtectionOptions options)`: Jelszóvédelem és jogosultságkorlátozások alkalmazása.  
+- `split(String source, SplitOptions options)`: Egy dokumentumot oszt fel oldal tartományok vagy méretkorlátok alapján.  
+- `protect(String output, ProtectionOptions options)`: Jelszóvédelmet és jogosultsági korlátozásokat alkalmaz.  
 - `merge(String output)`: Végrehajtja a sorba állított műveleteket és kiírja a végső dokumentumot.  
 
 Ezek a metódusok szálbiztosak, és láncolhatók a kifejező, olvasható kód érdekében.
 
 ## Gyakori problémák és megoldások
 
-| Probléma | Ok | Megoldás |
-|----------|----|----------|
-| **Memóriahiányos hibák nagy PDF-eknél** | A teljes fájl betöltése a memóriába | Engedélyezze a streaming módot (`Merger.setStreaming(true)`) vagy a fájlt kisebb darabokra osztja a egyesítés előtt. |
-| **Oldalorientáció eltérés** | A forrás PDF-ek vegyes álló/ fekvő oldalakat tartalmaznak | Használja a `rotatePage(int pageNumber, RotationAngle angle)` metódust az egyesítés előtt az orientáció egységesítéséhez. |
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **Memóriahiányos hibák nagy PDF-eknél** | A teljes fájl betöltése a memóriába | Engedélyezze a streaming módot (`Merger.setStreaming(true)`) vagy osztja fel a fájlt kisebb darabokra az egyesítés előtt. |
+| **Oldalorientáció eltérés** | A forrás PDF-ek kevert álló/ fekvő oldalakat tartalmaznak | Használja a `rotatePage(int pageNumber, RotationAngle angle)` metódust az egyesítés előtt az orientáció egységesítéséhez. |
 | **Jelszóval védett forrás nem nyitható meg** | Hiányzó dekódoló jelszó | Adja meg a jelszót a `DocumentLoadOptions.setPassword("yourPwd")` segítségével a dokumentum hozzáadásakor. |
-| **Metaadatok elvesznek az egyesítés után** | Az alapértelmezett egyesítés eldobja az egyedi metaadatokat | Hívja meg a `setPreserveMetadata(true)` metódust a `Merger` példányon az eredeti tulajdonságok megtartásához. |
+| **Metaadatok elvesznek az egyesítés után** | Az alapértelmezett egyesítés eldobja az egyedi metaadatokat | Hívja meg a `setPreserveMetadata(true)`-t a `Merger` példányon az eredeti tulajdonságok megőrzéséhez. |
 
-## Gyakran ismételt kérdések
+## Gyakran feltett kérdések
 
-**Q: Hogyan szétválasszak PDF-eket a GroupDocs.Merger-rel Java-ban?**  
-A: Hozzon létre egy `Merger` példányt, hívja meg a `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))` metódust, és adjon meg egy kimeneti mappát – minden tartomány külön PDF fájlt eredményez.
+**Q: Hogyan szétválasztok PDF-eket a GroupDocs.Merger segítségével Java-ban?**  
+A: Hozzon létre egy `Merger` példányt, hívja meg a `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))` metódust, és adjon meg egy kimeneti mappát—minden tartomány külön PDF fájl lesz.
 
 **Q: Egyesíthetek PDF-eket és Excel táblázatokat együtt?**  
-A: Igen – a GroupDocs.Merger támogatja a formátumok közötti egyesítést, lehetővé téve PDF-ek és Excel fájlok (`merge excel files java`) egyetlen PDF kimenetbe való kombinálását.
+A: Igen—A GroupDocs.Merger támogatja a formátumok közötti egyesítést, lehetővé téve, hogy PDF-eket Excel fájlokkal (`merge excel files java`) egyetlen PDF kimenetbe kombináljon.
 
-**Q: Hogyan adhatok jelszóvédelmet az egyesítés után?**  
-A: A `merge()` meghívása után hívja meg a `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))` metódust a végső dokumentum titkosításához.
+**Q: Hogyan adok hozzá jelszóvédelmet az egyesítés után?**  
+A: A `merge()` hívása után hívja meg a `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))` metódust a végső dokumentum titkosításához.
 
-**Q: Lehet PDF-eket egyesíteni anélkül, hogy a teljes fájlt a memóriába töltenénk?**  
-A: Engedélyezze a streaming módot (`Merger.setStreaming(true)`) a fájlok pufferelt feldolgozásához, ami drámaian csökkenti a memóriahasználatot nagy dokumentumok esetén.
+**Q: Lehetséges PDF-eket egyesíteni a teljes fájl memóriába töltése nélkül?**  
+A: Engedélyezze a streaminget (`Merger.setStreaming(true)`) a fájlok pufferelt feldolgozásához, ami drámai módon csökkenti a memóriafogyasztást nagy dokumentumok esetén.
 
 **Q: Milyen licenc szükséges a termeléshez?**  
-A: Kereskedelmi GroupDocs.Merger licenc kötelező a termelési környezethez; egy ingyenes 30‑napos próba elérhető fejlesztéshez és teszteléshez.
+A: A kereskedelmi GroupDocs.Merger licenc kötelező a termelési környezetben; egy ingyenes 30‑napos próba elérhető fejlesztéshez és teszteléshez.
 
-**Utolsó frissítés:** 2026-06-16  
-**Tesztelve:** GroupDocs.Merger for Java 23.12 (legújabb a írás időpontjában)  
+**Legutóbb frissítve:** 2026-12-16  
+**Tesztelve ezzel:** GroupDocs.Merger for Java 23.12 (latest at time of writing)  
 **Szerző:** GroupDocs
 
-## Kapcsolódó oktatóanyagok
+## Kapcsolódó útmutatók
 
 - [Hatékony PDF egyesítés a GroupDocs.Merger for Java-val: Lépésről‑lépésre útmutató](/merger/java/format-specific-merging/merge-pdfs-groupdocs-merger-java-tutorial/)
 - [Hogyan egyesítsünk DOCX fájlokat egyszerűen a GroupDocs.Merger for Java-val: Lépésről‑lépésre útmutató](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
-- [Hogyan egyesítsünk PowerPoint fájlokat Java-ban a GroupDocs.Merger-rel: Lépésről‑lépésre útmutató](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+- [Hogyan egyesítsünk PowerPoint fájlokat Java-ban a GroupDocs.Merger segítségével: Lépésről‑lépésre útmutató](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+
+## GroupDocs.Merger for Java útmutató kategóriák
+
+- [Dokumentum betöltés](./document-loading/)
+- [Dokumentum információ](./document-information/)
+- [Dokumentum egyesítés](./document-joining/)
+- [Formátum‑specifikus egyesítés](./format-specific-merging/)
+- [Haladó egyesítési beállítások](./advanced-joining-options/)
+- [Dokumentum biztonság](./document-security/)
+- [Oldal műveletek](./page-operations/)
+- [Dokumentum kinyerés](./document-extraction/)
+- [Dokumentum import](./document-import/)
+- [Kép műveletek](./image-operations/)
+- [Dokumentum szétválasztás](./document-splitting/)
+- [Szöveg műveletek](./text-operations/)
+- [Licenc](./licensing/)

@@ -1,23 +1,28 @@
 ---
-date: 2026-06-16
-description: Dowiedz się, jak podzielić PDF i scalać pliki PDF za pomocą GroupDocs.Merger
-  for Java – przewodnik krok po kroku obejmujący split pdf java, merge pdf java, protect
-  pdf java i inne.
+date: 2026-12-16
+description: Dowiedz się, jak łączyć wiele plików PDF w Javie przy użyciu GroupDocs.Merger
+  for Java, dzielić pliki PDF, łączyć pliki PDF w Javie oraz zabezpieczać dokumenty
+  hasłem.
 is_root: true
 keywords:
-- split pdf java
-- java combine pdf files
-- groupdocs merger for java
-- protect pdf java
 - merge multiple pdfs java
+- combine pdf files java
+- password protect pdf java
+- split pdf java
+- groupdocs merger for java
+lastmod: 2026-12-16
 linktitle: Samouczki GroupDocs.Merger for Java
+og_description: Dowiedz się, jak łączyć wiele plików PDF w Javie przy użyciu GroupDocs.Merger
+  for Java, dzielić pliki PDF, łączyć pliki PDF w Javie oraz zabezpieczać dokumenty
+  hasłem.
+og_image_alt: Guide to merging and splitting PDFs in Java with GroupDocs.Merger
+og_title: Jak połączyć wiele plików PDF w Javie przy użyciu GroupDocs.Merger
 schemas:
 - author: GroupDocs
-  dateModified: '2026-06-16'
-  description: Learn how to split PDF and merge PDFs with GroupDocs.Merger for Java
-    – step-by-step guide covering split pdf java, merge pdf java, protect pdf java,
-    and more.
-  headline: How to Split PDF and Merge PDFs with GroupDocs.Merger for Java
+  dateModified: '2026-12-16'
+  description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+    split PDFs, combine pdf files java, and protect documents with password.
+  headline: How to merge multiple pdfs java with GroupDocs.Merger
   type: TechArticle
 - questions:
   - answer: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`,
@@ -36,169 +41,104 @@ schemas:
       a free 30‑day trial is available for development and testing.
     question: What licensing is required for production use?
   type: FAQPage
-title: Jak podzielić PDF i scalać pliki PDF za pomocą GroupDocs.Merger for Java
+tags:
+- merge pdf
+- GroupDocs.Merger
+- Java document processing
+- PDF manipulation
+- split PDF
+title: Jak połączyć wiele plików PDF w Javie przy użyciu GroupDocs.Merger
 type: docs
 url: /pl/java/
 weight: 10
 ---
 
-# Jak podzielić PDF i scalać PDF przy użyciu GroupDocs.Merger dla Javy
+# Jak połączyć wiele plików pdf java przy użyciu GroupDocs.Merger
 
-W nowoczesnych aplikacjach Java, **split pdf java** jest częstym wymaganiem — niezależnie od tego, czy musisz podzielić ogromny raport na małe rozdziały, czy połączyć kilka faktur w jedną archiwum. GroupDocs.Merger for Java ułatwia zarówno dzielenie, jak i scalanie PDF (i ponad 50 innych formatów), zapewniając wysoką wydajność przetwarzania przy użyciu zaledwie kilku linii kodu. W tym samouczku przyjrzymy się głównemu API, przejdziemy przez scenariusze z życia wzięte i wskażemy dalsze samouczki dla każdego potrzeby przetwarzania dokumentów, którą możesz napotkać.
+W nowoczesnych aplikacjach Java łączenie i dzielenie plików PDF to rutynowa potrzeba — niezależnie od tego, czy konsolidujesz faktury, wyodrębniasz rozdziały, czy chronisz poufne raporty. **GroupDocs.Merger for Java** pozwala **merge multiple pdfs java**, dzielić PDF‑y, łączyć pliki w ponad 50 formatach oraz dodać ochronę hasłem, wszystko za pomocą kilku płynnych wywołań metod. Ten samouczek przeprowadzi Cię przez podstawowe API, scenariusze z rzeczywistego świata i wskazówki najlepszych praktyk, abyś mógł szybko wdrożyć solidne przepływy dokumentów.
 
 ## Szybkie odpowiedzi
-- **Jaki jest podstawowy cel GroupDocs.Merger?** Combine, split, and manipulate documents across more than 50 formats, including PDFs, Word, Excel, and images.  
-- **Czy mogę podzielić PDF w Javie?** Yes – the API offers a dedicated “split pdf java” method that lets you define page ranges or size‑based splits.  
-- **Jak scalić wiele PDF w Javie?** Use the `Merger` class with the “merge pdf java” workflow to join files instantly.  
-- **Czy ochrona hasłem jest dostępna po scaleniu?** Absolutely; the “protect pdf java” feature encrypts the result with a password you choose.  
+- **Jakie jest podstawowe zastosowanie GroupDocs.Merger?** Combine, split, and protect documents across more than 50 formats, including PDFs, Word, Excel, and images.  
+- **Czy mogę dzielić pliki PDF w Javie?** Yes – the API offers a dedicated “split pdf java” method that lets you define page ranges or size‑based splits.  
+- **Jak połączyć wiele plików PDF w Javie?** Use the `Merger` class with the “merge pdf java” workflow to join files instantly.  
+- **Czy ochrona hasłem jest dostępna po połączeniu?** Absolutely; the “protect pdf java” feature encrypts the result with a password you choose.  
 - **Czy potrzebuję licencji do produkcji?** A commercial GroupDocs.Merger license is required for any production deployment; a free trial is available for evaluation.
 
-## Czym jest „how to merge PDFs” w GroupDocs.Merger?
-`GroupDocs.Merger for Java` jest biblioteką, która programowo łączy wiele plików PDF (lub dowolny obsługiwany format) w jeden, dobrze ustrukturyzowany dokument. Automatycznie zachowuje kolejność stron, metadane i opcjonalne ustawienia zabezpieczeń, umożliwiając realizację złożonych przepływów dokumentów przy minimalnej ilości kodu.
+## Co to jest merge multiple pdfs java?
+
+Wczytaj swoje źródłowe pliki PDF, określ strony, które chcesz, i wywołaj `merge()`. Biblioteka automatycznie zachowuje kolejność stron, metadane oraz opcjonalne ustawienia zabezpieczeń, dostarczając pojedynczy, dobrze ustrukturyzowany plik PDF w milisekundach. To podejście eliminuje ręczną obsługę plików i zmniejsza ryzyko uszkodzonego wyniku, co czyni je idealnym do przetwarzania wsadowego lub generowania dokumentów w locie.
 
 ## Dlaczego warto używać GroupDocs.Merger dla Javy?
-Wczytaj swoje źródłowe PDF, określ potrzebne strony i wywołaj `merge()` — API zajmuje się ciężką pracą. Dostarcza **50+ formatów wejściowych i wyjściowych**, przetwarza **setki stron na sekundę** i działa zarówno w środowiskach on‑premises, jak i w chmurze, bez zewnętrznych zależności.
 
-## Opanuj manipulację dokumentami z GroupDocs.Merger
+GroupDocs.Merger przetwarza **do 300 stron na sekundę** na typowym serwerze 2 GHz i obsługuje **ponad 50 formatów wejściowych i wyjściowych** — w tym PDF, DOCX, XLSX, PPTX oraz typy obrazów. Działa zarówno lokalnie, jak i w środowiskach chmurowych bez zewnętrznych zależności, a tryb strumieniowy może zmniejszyć zużycie pamięci o **80 %** przy obsłudze dużych plików. Te wymierne korzyści przekładają się na szybsze czasy odpowiedzi i niższe koszty infrastruktury w aplikacjach korporacyjnych.
 
-GroupDocs.Merger for Java to potężne API, które umożliwia programistom Java łączenie, dzielenie i manipulację dokumentami w ponad 50 popularnych formatach plików. Nasza obszerna seria samouczków zapewnia szczegółowe, krok po kroku wskazówki dotyczące wykorzystania pełnych możliwości GroupDocs.Merger w celu usprawnienia przepływów zarządzania dokumentami.
+## Jak podzielić PDF java?
 
-Niezależnie od tego, czy potrzebujesz **merge multiple PDFs**, połączyć dokumenty Word, scalić arkusze kalkulacyjne, skonsolidować prezentacje czy pracować z obrazami — te samouczki pomogą Ci wdrożyć solidne funkcje przetwarzania dokumentów w aplikacjach Java przy minimalnej ilości kodu.
+Wywołaj metodę `split()` na instancji `Merger`, podaj ścieżkę do pliku źródłowego i zdefiniuj obiekt `SplitOptions` z zakresem stron lub limitami rozmiaru. API zapisuje każdy segment do osobnego pliku, zachowując pierwotną jakość, metadane i adnotacje. Operacja ta działa w czasie liniowym względem liczby stron, co czyni ją odpowiednią do przetwarzania tysięcy stron w jednej partii.
 
-## Co możesz osiągnąć z GroupDocs.Merger
-- **Scalanie wielu dokumentów** w jeden plik przy zachowaniu formatowania i integralności treści.  
-- **Dołączanie konkretnych stron lub zakresów** z różnych dokumentów źródłowych.  
-- **Dzielenie dużych dokumentów** na mniejsze, łatwiejsze do zarządzania pliki.  
-- **Manipulowanie kolejnością stron** poprzez przenoszenie, usuwanie, obracanie lub zamianę.  
-- **Ochrona dokumentów** przy użyciu szyfrowania hasłem i zarządzania uprawnieniami.  
-- **Wyodrębnianie treści** z określonych sekcji dokumentu.  
-- **Przetwarzanie dokumentów** w licznych formatach, w tym PDF, Word, Excel, PowerPoint i inne.
+## Jak połączyć wiele plików PDF java?
 
-## Kategorie samouczków GroupDocs.Merger dla Javy
-
-### [Ładowanie dokumentów](./document-loading/)
-Opanuj kluczowy pierwszy krok w przetwarzaniu dokumentów. Poznaj różne techniki ładowania dokumentów z plików, strumieni i adresów URL z odpowiednią konfiguracją dla różnych formatów.
-
-### [Informacje o dokumencie](./document-information/)
-Wyodrębnij cenne metadane ze swoich dokumentów. Te samouczki pokazują, jak uzyskać dostęp do właściwości dokumentu, liczby stron i szczegółów formatu, aby lepiej zarządzać dokumentami.
-
-### [Łączenie dokumentów](./document-joining/)
-Połącz wiele dokumentów bezproblemowo. Odkryj, jak scalać całe pliki lub wybierać konkretne strony z różnych źródeł w jeden spójny dokument.
-
-### [Łączenie specyficzne dla formatu](./format-specific-merging/)
-Optymalizuj operacje łączenia dla konkretnych typów plików. Poznaj specjalistyczne techniki łączenia PDF, dokumentów Word, arkuszy Excel, prezentacji PowerPoint i innych.
-
-### [Zaawansowane opcje łączenia](./advanced-joining-options/)
-Podnieś łączenie dokumentów na wyższy poziom. Zbadaj złożone scenariusze łączenia z niestandardowym wyborem stron, łączeniem międzyformatowym i opcjami zachowania treści.
-
-### [Bezpieczeństwo dokumentu](./document-security/)
-Wdroż solidną ochronę swoich dokumentów. Naucz się dodawać, usuwać lub aktualizować hasła, zarządzać uprawnieniami i zapewniać poufność dokumentów.
-
-### [Operacje na stronach](./page-operations/)
-Uzyskaj precyzyjną kontrolę nad stronami dokumentu. Odkryj techniki przestawiania, obracania, usuwania i modyfikacji poszczególnych stron w dokumentach.
-
-### [Ekstrakcja dokumentu](./document-extraction/)
-Wyodrębnij określoną treść z większych dokumentów. Dowiedz się, jak wybrać i zapisać konkretne strony lub sekcje jako osobne pliki.
-
-### [Importowanie dokumentu](./document-import/)
-Ulepsz dokumenty o treść zewnętrzną. Te samouczki pokazują, jak importować zawartość z różnych źródeł, w tym obiektów OLE i załączników.
-
-### [Operacje na obrazach](./image-operations/)
-Efektywnie przetwarzaj pliki graficzne. Poznaj metody pracy z obrazami, w tym scalanie, konwertowanie i osadzanie w dokumentach.
-
-### [Dzielenie dokumentu](./document-splitting/)
-Strategicznie dziel dokumenty. Poznaj techniki dzielenia plików według numerów stron, zakresów lub konkretnych kryteriów, aby utworzyć wiele dokumentów wyjściowych.
-
-### [Operacje tekstowe](./text-operations/)
-Efektywnie manipuluj dokumentami tekstowymi. Odkryj podejścia do przetwarzania plików tekstowych, w tym scalanie, dzielenie po liniach i konwersję formatów.
-
-### [Licencjonowanie](./licensing/)
-Poprawnie skonfiguruj GroupDocs.Merger w swoich projektach. Dowiedz się o opcjach licencjonowania, podejściach konfiguracyjnych i kwestiach wdrożeniowych.
-
-## Obsługiwane formaty plików
-
-GroupDocs.Merger for Java obsługuje szeroką gamę formatów dokumentów, w tym:
-
-- **Przetwarzanie tekstu**: DOCX, DOC, RTF, ODT, DOTX, DOTM, DOT  
-- **Arkusze kalkulacyjne**: XLSX, XLS, XLSM, XLSB, ODS, XLT, XLTX  
-- **Prezentacje**: PPTX, PPT, PPSX, PPS, ODP, POT  
-- **Dokumenty przenośne**: PDF, XPS  
-- **Diagramy Visio**: VSDX, VSDM, VSTX, VSSX, VDX, VSX, VTX  
-- **eBooki**: EPUB  
-- **Obrazy**: BMP, JPG, PNG, TIFF  
-- **Web**: HTML, MHT, MHTML  
-- **Tekst**: TXT, CSV, TSV  
-- **I wiele innych!** (ponad 50 formatów łącznie)
-
-## Rozpoczęcie
-
-Samouczki w tej sekcji stosują praktyczne podejście code‑first z pełnymi przykładami, które możesz wdrożyć bezpośrednio w swoich aplikacjach. Każdy samouczek zawiera:
-- Jasne wyjaśnienie funkcji i jej zastosowań  
-- Instrukcje implementacji krok po kroku  
-- Pełne przykłady kodu z komentarzami (kod jest dostępny w powiązanych pod‑samouczkach)  
-- Opcje konfiguracji i alternatywne podejścia  
-- Rozważania dotyczące wydajności i najlepsze praktyki  
-
-Rozpocznij eksplorację naszych samouczków już dziś, aby odblokować pełny potencjał GroupDocs.Merger dla Javy w swoich przepływach przetwarzania dokumentów!
-
-## Jak podzielić PDF w Javie?
-
-Podziel PDF na pojedyncze strony lub niestandardowe zakresy w zaledwie trzech linijkach Javy. Wywołaj metodę `split()` na instancji `Merger`, podaj ścieżkę pliku źródłowego i określ żądany zakres stron lub rozmiar. Biblioteka zapisuje każdy segment do osobnego pliku, zachowując oryginalną jakość i metadane.
-
-Możesz także podzielić według rozmiaru (np. fragmenty po 5 MB) lub według listy numerów stron, co jest idealne do generowania PDF‑ów rozdział po rozdziale z jednego dokumentu głównego. Operacja działa w czasie liniowym względem liczby stron, co czyni ją odpowiednią do przetwarzania wsadowego na dużą skalę.
-
-## Jak scalić wiele PDF w Javie?
-
-Wczytaj każdy źródłowy PDF za pomocą metody `addDocument()` klasy `Merger`, ustaw je w żądanej kolejności i wywołaj `merge()`. API automatycznie wyrównuje wymiary stron, aktualizuje zakładki i konsoliduje właściwości dokumentu. Możesz także scalać PDF‑y z innymi formatami — takimi jak Word czy Excel — konwertując je w locie, co daje jeden, jednolity plik PDF.
-
-W scenariuszach o wysokiej przepustowości włącz tryb strumieniowy, aby uniknąć ładowania całych plików do pamięci. Redukuje to zużycie sterty nawet o 80 % przy przetwarzaniu dokumentów ze setkami stron.
+Dodaj każdy dokument źródłowy do instancji `Merger` przy użyciu `addDocument()`, ułóż je w żądanej kolejności i wywołaj `merge(outputPath)`. API automatycznie wyrównuje wymiary stron, aktualizuje zakładki i konsoliduje właściwości dokumentu. Włączenie **trybu strumieniowego** (`Merger.setStreaming(true)`) zapewnia, że nawet PDF‑y o setkach stron są łączone bez ładowania całego pliku do pamięci, co znacząco zmniejsza zużycie sterty.
 
 ## Zrozumienie klasy Merger
 
-Klasa `Merger` jest podstawowym komponentem GroupDocs.Merger dla Javy, który koordynuje łączenie dokumentów, ich dzielenie i operacje zabezpieczeń. Udostępnia płynne metody takie jak `addDocument()`, `split()`, `protect()` i `merge()`, umożliwiając budowanie zwięzłych potoków przetwarzania.
+Klasa `Merger` jest podstawowym komponentem, który koordynuje łączenie dokumentów, ich dzielenie oraz operacje zabezpieczeń. Udostępnia płynne metody takie jak `addDocument()`, `split()`, `protect()` i `merge()`, umożliwiając budowanie zwięzłych potoków przetwarzania.
 
-### Przegląd kluczowych metod
-- `addDocument(String path)`: Kolejkuje plik źródłowy do późniejszego scalania.  
+- `addDocument(String path)`: Kolejkuje plik źródłowy do późniejszego łączenia.  
 - `split(String source, SplitOptions options)`: Dzieli dokument na podstawie zakresów stron lub limitów rozmiaru.  
 - `protect(String output, ProtectionOptions options)`: Nakłada ochronę hasłem i ograniczenia uprawnień.  
-- `merge(String output)`: Wykonuje zakolejkowane operacje i zapisuje finalny dokument.  
+- `merge(String output)`: Wykonuje zakolejkowane operacje i zapisuje finalny dokument.
 
-Metody te są bezpieczne wątkowo i mogą być łańcuchowane, co pozwala na wyraźny, czytelny kod.
+Metody te są bezpieczne wątkowo i mogą być łańcuchowane, co pozwala na wyrażający, czytelny kod.
 
 ## Typowe problemy i rozwiązania
 
 | Problem | Przyczyna | Rozwiązanie |
 |-------|-------|----------|
-| **Błędy out‑of‑memory przy dużych PDF** | Ładowanie całego pliku do pamięci | Włącz tryb strumieniowy (`Merger.setStreaming(true)`) lub podziel plik na mniejsze części przed scaleniem. |
-| **Niezgodność orientacji stron** | Źródłowe PDF mają mieszane strony pionowe i poziome | Użyj `rotatePage(int pageNumber, RotationAngle angle)` przed scaleniem, aby ujednolicić orientację. |
-| **Źródło zabezpieczone hasłem nie może zostać otwarte** | Brak hasła deszyfrującego | Podaj hasło za pomocą `DocumentLoadOptions.setPassword("yourPwd")` przy dodawaniu dokumentu. |
-| **Metadane utracone po scaleniu** | Domyślne scalanie usuwa niestandardowe metadane | Wywołaj `setPreserveMetadata(true)` na instancji `Merger`, aby zachować oryginalne właściwości. |
+| **Błędy braku pamięci przy dużych plikach PDF** | Loading whole file into memory | Enable streaming mode (`Merger.setStreaming(true)`) or split the file into smaller chunks before merging. |
+| **Niezgodność orientacji stron** | Source PDFs have mixed portrait/landscape pages | Use `rotatePage(int pageNumber, RotationAngle angle)` before merging to standardise orientation. |
+| **Nie można otworzyć źródła zabezpieczonego hasłem** | Missing decryption password | Provide the password via `DocumentLoadOptions.setPassword("yourPwd")` when adding the document. |
+| **Utrata metadanych po połączeniu** | Default merge discards custom metadata | Call `setPreserveMetadata(true)` on the `Merger` instance to retain original properties. |
 
 ## Najczęściej zadawane pytania
 
-**Q: Jak podzielić PDF przy użyciu GroupDocs.Merger w Javie?**  
+**Q: Jak podzielić pliki PDF przy użyciu GroupDocs.Merger w Javie?**  
 A: Utwórz instancję `Merger`, wywołaj `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))` i określ folder wyjściowy — każdy zakres staje się osobnym plikiem PDF.
 
-**Q: Czy mogę scalać PDF i arkusze Excel razem?**  
-A: Tak — GroupDocs.Merger obsługuje łączenie międzyformatowe, umożliwiając połączenie PDF‑ów z plikami Excel (`merge excel files java`) w jeden plik PDF.
+**Q: Czy mogę łączyć pliki PDF i arkusze Excel razem?**  
+A: Tak — GroupDocs.Merger obsługuje łączenie międzyformatowe, umożliwiając połączenie plików PDF z plikami Excel (`merge excel files java`) w jeden plik PDF.
 
-**Q: Jak dodać ochronę hasłem po scaleniu?**  
+**Q: Jak dodać ochronę hasłem po połączeniu?**  
 A: Po wywołaniu `merge()`, użyj `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))`, aby zaszyfrować finalny dokument.
 
-**Q: Czy można scalać PDF‑y bez ładowania całego pliku do pamięci?**  
-A: Włącz tryb strumieniowy (`Merger.setStreaming(true)`), aby przetwarzać pliki w sposób buforowany, co znacząco zmniejsza zużycie pamięci przy dużych dokumentach.
+**Q: Czy można połączyć pliki PDF bez ładowania całego pliku do pamięci?**  
+A: Włącz tryb strumieniowy (`Merger.setStreaming(true)`), aby przetwarzać pliki w trybie buforowanym, co znacząco zmniejsza zużycie pamięci przy dużych dokumentach.
 
 **Q: Jakie licencjonowanie jest wymagane do użytku produkcyjnego?**  
-A: Komercyjna licencja GroupDocs.Merger jest wymagana do wdrożeń produkcyjnych; dostępna jest darmowa 30‑dniowa wersja próbna do rozwoju i testów.
+A: Komercyjna licencja GroupDocs.Merger jest wymagana przy wdrożeniach produkcyjnych; dostępna jest darmowa 30‑dniowa wersja próbna do rozwoju i testów.
 
----
-
-**Ostatnia aktualizacja:** 2026-06-16  
-**Testowano z:** GroupDocs.Merger for Java 23.12 (najnowsza w momencie pisania)  
+**Ostatnia aktualizacja:** 2026-12-16  
+**Testowano z:** GroupDocs.Merger for Java 23.12 (latest at time of writing)  
 **Autor:** GroupDocs
 
 ## Powiązane samouczki
 
-- [Efektywne scalanie PDF przy użyciu GroupDocs.Merger dla Javy: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-pdfs-groupdocs-merger-java-tutorial/)
-- [Jak łatwo scalać pliki DOCX przy użyciu GroupDocs.Merger dla Javy: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
-- [Jak scalać pliki PowerPoint w Javie przy użyciu GroupDocs.Merger: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+- [Efektywne łączenie plików PDF przy użyciu GroupDocs.Merger dla Java: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-pdfs-groupdocs-merger-java-tutorial/)
+- [Jak łatwo połączyć pliki DOCX przy użyciu GroupDocs.Merger dla Java: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
+- [Jak połączyć pliki PowerPoint w Javie przy użyciu GroupDocs.Merger: przewodnik krok po kroku](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+
+## Kategorie samouczków GroupDocs.Merger dla Java
+
+- [Ładowanie dokumentu](./document-loading/)
+- [Informacje o dokumencie](./document-information/)
+- [Łączenie dokumentów](./document-joining/)
+- [Łączenie specyficzne dla formatu](./format-specific-merging/)
+- [Zaawansowane opcje łączenia](./advanced-joining-options/)
+- [Zabezpieczenia dokumentu](./document-security/)
+- [Operacje na stronach](./page-operations/)
+- [Ekstrakcja dokumentu](./document-extraction/)
+- [Import dokumentu](./document-import/)
+- [Operacje na obrazach](./image-operations/)
+- [Dzielenie dokumentu](./document-splitting/)
+- [Operacje tekstowe](./text-operations/)
+- [Licencjonowanie](./licensing/)

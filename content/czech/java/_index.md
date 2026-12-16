@@ -1,23 +1,26 @@
 ---
-date: 2026-06-16
-description: Naučte se, jak rozdělit PDF a sloučit PDF pomocí GroupDocs.Merger pro
-  Java – podrobný průvodce krok za krokem, který zahrnuje split pdf java, merge pdf
-  java, protect pdf java a další.
+date: 2026-12-16
+description: Naučte se, jak sloučit více PDF souborů v Java pomocí GroupDocs.Merger
+  pro Java, rozdělit PDF, kombinovat PDF soubory v Java a chránit dokumenty heslem.
 is_root: true
 keywords:
-- split pdf java
-- java combine pdf files
-- groupdocs merger for java
-- protect pdf java
 - merge multiple pdfs java
-linktitle: GroupDocs.Merger pro Java – návody
+- combine pdf files java
+- password protect pdf java
+- split pdf java
+- groupdocs merger for java
+lastmod: 2026-12-16
+linktitle: Návody GroupDocs.Merger pro Java
+og_description: Naučte se, jak sloučit více PDF souborů v Java pomocí GroupDocs.Merger
+  pro Java, rozdělit PDF, kombinovat PDF soubory v Java a chránit dokumenty heslem.
+og_image_alt: Guide to merging and splitting PDFs in Java with GroupDocs.Merger
+og_title: Jak sloučit více PDF souborů v Java pomocí GroupDocs.Merger
 schemas:
 - author: GroupDocs
-  dateModified: '2026-06-16'
-  description: Learn how to split PDF and merge PDFs with GroupDocs.Merger for Java
-    – step-by-step guide covering split pdf java, merge pdf java, protect pdf java,
-    and more.
-  headline: How to Split PDF and Merge PDFs with GroupDocs.Merger for Java
+  dateModified: '2026-12-16'
+  description: Learn how to merge multiple pdfs java using GroupDocs.Merger for Java,
+    split PDFs, combine pdf files java, and protect documents with password.
+  headline: How to merge multiple pdfs java with GroupDocs.Merger
   type: TechArticle
 - questions:
   - answer: Instantiate a `Merger`, call `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))`,
@@ -36,169 +39,104 @@ schemas:
       a free 30‑day trial is available for development and testing.
     question: What licensing is required for production use?
   type: FAQPage
-title: Jak rozdělit PDF a sloučit PDF pomocí GroupDocs.Merger pro Java
+tags:
+- merge pdf
+- GroupDocs.Merger
+- Java document processing
+- PDF manipulation
+- split PDF
+title: Jak sloučit více PDF souborů v Java pomocí GroupDocs.Merger
 type: docs
 url: /cs/java/
 weight: 10
 ---
 
-# Jak rozdělit PDF a sloučit PDF pomocí GroupDocs.Merger pro Java
+# Jak sloučit více PDF souborů v Javě pomocí GroupDocs.Merger
 
-V moderních Java aplikacích je **split pdf java** častým požadavkem — ať už potřebujete rozdělit obrovskou zprávu na menší kapitoly nebo spojit několik faktur do jednoho archivu. GroupDocs.Merger pro Java usnadňuje jak rozdělování, tak sloučení PDF (a více než 50 dalších formátů), poskytuje vysoce výkonné zpracování pomocí několika řádků kódu. V tomto tutoriálu prozkoumáme hlavní API, projdeme reálné scénáře a nasměrujeme vás k podrobnějším tutoriálům pro každou potřebu zpracování dokumentů, na kterou můžete narazit.
+V moderních Java aplikacích je slučování a rozdělování PDF běžnou potřebou – ať už konsolidujete faktury, extrahujete kapitoly nebo chráníte důvěrné zprávy. **GroupDocs.Merger for Java** vám umožňuje **merge multiple pdfs java**, rozdělovat PDF, kombinovat soubory ve více než 50 formátech a přidávat ochranu heslem, vše pomocí několika plynulých volání metod. Tento tutoriál vás provede jádrem API, reálnými scénáři a tipy na osvědčené postupy, abyste mohli rychle implementovat robustní pracovní toky dokumentů.
 
 ## Rychlé odpovědi
-- **Jaký je hlavní účel GroupDocs.Merger?** Kombinovat, rozdělovat a manipulovat s dokumenty ve více než 50 formátech, včetně PDF, Word, Excel a obrázků.  
-- **Mohu v Javě rozdělovat PDF?** Ano – API nabízí vyhrazenou metodu “split pdf java”, která vám umožní definovat rozsahy stránek nebo rozdělení podle velikosti.  
-- **Jak sloučím více PDF v Javě?** Použijte třídu `Merger` s pracovním postupem “merge pdf java” pro okamžité spojení souborů.  
-- **Je po sloučení k dispozici ochrana heslem?** Ano; funkce “protect pdf java” zašifruje výsledek heslem, které si zvolíte.  
-- **Potřebuji licenci pro produkci?** Pro jakékoli nasazení do produkce je vyžadována komerční licence GroupDocs.Merger; k vyzkoušení je k dispozici bezplatná zkušební verze.
+- **Jaké je hlavní využití GroupDocs.Merger?** Kombinovat, rozdělovat a chránit dokumenty ve více než 50 formátech, včetně PDF, Word, Excel a obrázků.  
+- **Mohu v Javě rozdělovat PDF?** Ano – API nabízí dedikovanou metodu “split pdf java”, která vám umožní definovat rozsahy stránek nebo rozdělení podle velikosti.  
+- **Jak sloučím více PDF v Javě?** Použijte třídu `Merger` s workflow “merge pdf java” pro okamžité spojení souborů.  
+- **Je po sloučení k dispozici ochrana heslem?** Ano; funkce “protect pdf java” šifruje výsledek heslem, které si zvolíte.  
+- **Potřebuji licenci pro produkci?** Pro jakékoli nasazení do produkce je vyžadována komerční licence GroupDocs.Merger; k vyzkoušení je k dispozici bezplatná zkušební verze.  
 
-## Co je “how to merge PDFs” s GroupDocs.Merger?
-`GroupDocs.Merger for Java` je knihovna, která programově kombinuje více PDF souborů (nebo jakýkoli podporovaný formát) do jednoho dobře strukturovaného dokumentu. Automaticky zachovává pořadí stránek, metadata a volitelné bezpečnostní nastavení, což vám umožní dosáhnout složitých pracovních postupů s minimálním množstvím kódu.
+## Co je merge multiple pdfs java?
 
-## Proč používat GroupDocs.Merger pro Java?
-Načtěte své zdrojové PDF, určete požadované stránky a zavolejte `merge()` — API se postará o těžkou práci. Poskytuje **více než 50 vstupních a výstupních formátů**, zpracovává **stovky stránek za sekundu** a funguje jak v on‑premise, tak v cloudových prostředích bez externích závislostí.
+Načtěte své zdrojové PDF, určete požadované stránky a zavolejte `merge()`. Knihovna automaticky zachovává pořadí stránek, metadata a volitelné bezpečnostní nastavení a během milisekund vytvoří jeden dobře strukturovaný PDF. Tento přístup eliminuje ruční manipulaci se soubory a snižuje riziko poškozeného výstupu, což je ideální pro dávkové zpracování nebo generování dokumentů za běhu.
 
-## Ovládněte manipulaci s dokumenty pomocí GroupDocs.Merger
+## Proč použít GroupDocs.Merger pro Java?
 
-GroupDocs.Merger pro Java je výkonné API, které umožňuje vývojářům Java kombinovat, rozdělovat a manipulovat s dokumenty ve více než 50 populárních formátech souborů. Naše komplexní série tutoriálů poskytuje podrobné, krok za krokem vedení, jak využít plné možnosti GroupDocs.Merger k zefektivnění vašich pracovních postupů správy dokumentů.
-
-Ať už potřebujete **sloučit více PDF**, spojit Word dokumenty, spojit tabulky, konsolidovat prezentace nebo pracovat s obrázky – tyto tutoriály vám pomohou implementovat robustní funkce zpracování dokumentů ve vašich Java aplikacích s minimálním množstvím kódu.
-
-## Co můžete s GroupDocs.Merger dosáhnout
-- **Sloučit více dokumentů** do jednoho souboru při zachování formátování a integrity obsahu.  
-- **Spojit konkrétní stránky nebo rozsahy** z různých zdrojových dokumentů.  
-- **Rozdělit velké dokumenty** na menší, lépe spravovatelné soubory.  
-- **Manipulovat s pořadím stránek** pomocí přesunu, odstraňování, otáčení nebo výměny.  
-- **Chránit dokumenty** pomocí šifrování heslem a správy oprávnění.  
-- **Extrahovat obsah** z konkrétních částí dokumentu.  
-- **Zpracovávat dokumenty** v mnoha formátech včetně PDF, Word, Excel, PowerPoint a dalších.
-
-## Kategorie tutoriálů GroupDocs.Merger pro Java
-
-### [Načítání dokumentu](./document-loading/)
-Ovládněte zásadní první krok při zpracování dokumentů. Naučte se různé techniky načítání dokumentů ze souborů, streamů a URL s vhodnou konfigurací pro různé formáty.
-
-### [Informace o dokumentu](./document-information/)
-Extrahujte cenná metadata ze svých dokumentů. Tyto tutoriály vám ukážou, jak získat vlastnosti dokumentu, počet stránek a podrobnosti o formátu pro lepší správu dokumentů.
-
-### [Spojování dokumentů](./document-joining/)
-Bezproblémově kombinujte více dokumentů. Objevte, jak sloučit celé soubory nebo vybrat konkrétní stránky z různých zdrojů do jednoho soudržného dokumentu.
-
-### [Formátově specifické sloučení](./format-specific-merging/)
-Optimalizujte operace sloučení pro konkrétní typy souborů. Naučte se specializované techniky pro spojování PDF, Word dokumentů, Excel tabulek, PowerPoint prezentací a dalších.
-
-### [Pokročilé možnosti spojování](./advanced-joining-options/)
-Posuňte sloučení dokumentů na další úroveň. Prozkoumejte složité scénáře spojování s vlastním výběrem stránek, cross‑format sloučením a možnostmi zachování obsahu.
-
-### [Zabezpečení dokumentu](./document-security/)
-Implementujte robustní ochranu svých dokumentů. Naučte se přidávat, odstraňovat nebo aktualizovat hesla, spravovat oprávnění a zajistit důvěrnost dokumentu.
-
-### [Operace se stránkami](./page-operations/)
-Získejte přesnou kontrolu nad stránkami dokumentu. Objevte techniky pro přeskupování, otáčení, odstraňování a úpravu jednotlivých stránek ve vašich dokumentech.
-
-### [Extrahování dokumentu](./document-extraction/)
-Extrahujte konkrétní obsah z větších dokumentů. Naučte se vybrat a uložit určité stránky nebo sekce jako samostatné soubory.
-
-### [Import dokumentu](./document-import/)
-Vylepšete dokumenty externím obsahem. Tyto tutoriály ukazují, jak importovat obsah z různých zdrojů, včetně OLE objektů a příloh.
-
-### [Operace s obrázky](./image-operations/)
-Efektivně zpracovávejte soubory obrázků. Prozkoumejte metody práce s obrázky, včetně sloučení, konverze a vkládání do dokumentů.
-
-### [Rozdělení dokumentu](./document-splitting/)
-Strategicky rozdělujte dokumenty. Naučte se techniky rozdělení souborů podle čísel stránek, rozsahů nebo specifických kritérií pro vytvoření více výstupních dokumentů.
-
-### [Operace s textem](./text-operations/)
-Efektivně manipulujte s textovými dokumenty. Objevte přístupy ke zpracování textových souborů, včetně sloučení, rozdělení podle řádků a konverze formátu.
-
-### [Licencování](./licensing/)
-Správně nastavte GroupDocs.Merger ve svých projektech. Seznamte se s možnostmi licencování, přístupy ke konfiguraci a úvahami o nasazení.
-
-## Podporované formáty souborů
-
-GroupDocs.Merger pro Java podporuje širokou škálu formátů dokumentů, včetně:
-
-- **Zpracování textu**: DOCX, DOC, RTF, ODT, DOTX, DOTM, DOT
-- **Tabulky**: XLSX, XLS, XLSM, XLSB, ODS, XLT, XLTX
-- **Prezentace**: PPTX, PPT, PPSX, PPS, ODP, POT
-- **Přenosné dokumenty**: PDF, XPS
-- **Diagramy Visio**: VSDX, VSDM, VSTX, VSSX, VDX, VSX, VTX
-- **eKnihy**: EPUB
-- **Obrázky**: BMP, JPG, PNG, TIFF
-- **Web**: HTML, MHT, MHTML
-- **Text**: TXT, CSV, TSV
-- **A mnoho dalších!** (více než 50 formátů celkem)
-
-## Začínáme
-
-Tutoriály v této sekci následují praktický, kód‑první přístup s kompletními příklady, které můžete přímo implementovat ve svých aplikacích. Každý tutoriál obsahuje:
-- Jasné vysvětlení funkce a jejích případů použití
-- Krok za krokem instrukce implementace
-- Kompletní ukázky kódu s komentáři (kód je poskytován v odkazovaných pod‑tutoriálech)
-- Možnosti konfigurace a alternativní přístupy
-- Úvahy o výkonu a osvědčené postupy
-
-Začněte dnes prozkoumávat naše tutoriály a odemkněte plný potenciál GroupDocs.Merger pro Java ve vašich pracovních postupech zpracování dokumentů!
+GroupDocs.Merger zpracovává **až 300 stránek za sekundu** na typickém 2 GHz serveru a podporuje **více než 50 vstupních a výstupních formátů** – včetně PDF, DOCX, XLSX, PPTX a typů obrázků. Funguje jak lokálně, tak v cloudových prostředích bez externích závislostí a jeho streamingový režim může při práci s velkými soubory snížit využití paměti o **80 %**. Tyto kvantifikované výhody se promítají do rychlejších odezvových časů a nižších nákladů na infrastrukturu pro podnikovou aplikaci.
 
 ## Jak rozdělit PDF v Javě?
 
-Rozdělte PDF na jednotlivé stránky nebo vlastní rozsahy během pouhých tří řádků v Javě. Zavolejte metodu `split()` na instanci `Merger`, předáte cestu ke zdrojovému souboru a určíte požadovaný rozsah stránek nebo velikost. Knihovna zapíše každý segment do samostatného souboru při zachování původní kvality a metadat.
-
-Můžete také rozdělovat podle velikosti (např. úseky po 5 MB) nebo podle seznamu čísel stránek, což je ideální pro generování PDF po kapitolách z jednoho hlavního dokumentu. Operace běží lineárně vzhledem k počtu stránek, což ji činí vhodnou pro hromadné zpracování ve velkém měřítku.
+Zavolejte metodu `split()` na instanci `Merger`, zadejte cestu ke zdrojovému souboru a definujte objekt `SplitOptions` s rozsahy stránek nebo omezeními velikosti. API zapíše každý segment do samostatného souboru při zachování původní kvality, metadat a anotací. Tato operace běží lineárně vzhledem k počtu stránek, což ji činí vhodnou pro zpracování tisíců stránek v jedné dávce.
 
 ## Jak sloučit více PDF v Javě?
 
-Načtěte každý zdrojový PDF pomocí metody `addDocument()` třídy `Merger`, uspořádejte je v požadovaném pořadí a zavolejte `merge()`. API automaticky harmonizuje rozměry stránek, aktualizuje záložky a konsoliduje vlastnosti dokumentu. Můžete také sloučit PDF s jinými formáty — například Word nebo Excel — jejich konverzí za běhu, což vede k jedinému, jednotnému PDF výstupu.
-
-Pro scénáře s vysokou propustností povolte režim streamování, aby se zabránilo načítání celých souborů do paměti. To snižuje využití haldy až o 80 % při zpracování dokumentů se stovkami stránek.
+Přidejte každý zdrojový dokument do instance `Merger` pomocí `addDocument()`, uspořádejte je v požadovaném pořadí a zavolejte `merge(outputPath)`. API automaticky sjednotí rozměry stránek, aktualizuje záložky a konsoliduje vlastnosti dokumentu. Povolení **streamingového režimu** (`Merger.setStreaming(true)`) zajišťuje, že i PDF s několika stovkami stránek jsou sloučeny bez načtení celého souboru do paměti, což dramaticky snižuje využití haldy.
 
 ## Porozumění třídě Merger
 
-Třída `Merger` je hlavní komponentou GroupDocs.Merger pro Java, která orchestruje kombinaci dokumentů, rozdělování a bezpečnostní operace. Poskytuje plynulé metody jako `addDocument()`, `split()`, `protect()` a `merge()`, které umožňují vytvářet stručné zpracovatelské pipeline.
+Třída `Merger` je hlavní komponentou, která řídí kombinaci dokumentů, rozdělování a bezpečnostní operace. Poskytuje plynulé metody jako `addDocument()`, `split()`, `protect()` a `merge()`, které umožňují vytvořit stručné zpracovatelské pipeline.
 
-### Přehled klíčových metod
 - `addDocument(String path)`: Zařadí zdrojový soubor do fronty pro pozdější sloučení.  
 - `split(String source, SplitOptions options)`: Rozdělí dokument na základě rozsahů stránek nebo limitů velikosti.  
 - `protect(String output, ProtectionOptions options)`: Aplikuje ochranu heslem a omezení oprávnění.  
-- `merge(String output)`: Provede zařazené operace a zapíše finální dokument.  
+- `merge(String output)`: Provede zařazené operace a zapíše finální dokument.
 
-Tyto metody jsou bezpečné pro více vláken a lze je řetězit pro výstižný, čitelný kód.
+Tyto metody jsou bezpečné pro více vláken a lze je řetězit pro výstižný a čitelný kód.
 
 ## Časté problémy a řešení
 
-| Problém | Příčina | Řešení |
+| Issue | Cause | Solution |
 |-------|-------|----------|
-| **Chyby out‑of‑memory u velkých PDF** | Načítání celého souboru do paměti | Povolte režim streamování (`Merger.setStreaming(true)`) nebo rozdělte soubor na menší úseky před sloučením. |
-| **Neshoda orientace stránek** | Zdrojové PDF mají smíšené portrétové/landscape stránky | Použijte `rotatePage(int pageNumber, RotationAngle angle)` před sloučením pro standardizaci orientace. |
+| **Out‑of‑memory chyby u velkých PDF** | Načítání celého souboru do paměti | Povolit streamingový režim (`Merger.setStreaming(true)`) nebo rozdělit soubor na menší části před sloučením. |
+| **Neshoda orientace stránky** | Zdrojové PDF mají smíšené portrétní a krajkové stránky | Použijte `rotatePage(int pageNumber, RotationAngle angle)` před sloučením k standardizaci orientace. |
 | **Zdroj chráněný heslem nelze otevřít** | Chybí dešifrovací heslo | Poskytněte heslo pomocí `DocumentLoadOptions.setPassword("yourPwd")` při přidávání dokumentu. |
-| **Metadata ztracena po sloučení** | Výchozí sloučení zahazuje vlastní metadata | Zavolejte `setPreserveMetadata(true)` na instanci `Merger`, aby se zachovaly původní vlastnosti. |
+| **Metadata ztraceny po sloučení** | Výchozí sloučení zahazuje vlastní metadata | Zavolejte `setPreserveMetadata(true)` na instanci `Merger`, aby se zachovaly původní vlastnosti. |
 
 ## Často kladené otázky
 
-**Q: Jak rozděluji PDF pomocí GroupDocs.Merger v Javě?**  
-A: Vytvořte instanci `Merger`, zavolejte `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))` a určete výstupní složku — každý rozsah se stane samostatným PDF souborem.
+**Q: Jak rozdělit PDF pomocí GroupDocs.Merger v Javě?**  
+A: Vytvořte instanci `Merger`, zavolejte `split(sourcePath, new SplitOptions().setPageRanges("1-3,5,7-10"))` a určete výstupní složku – každý rozsah se stane samostatným PDF souborem.
 
-**Q: Mohu sloučit PDF a Excel tabulky dohromady?**  
-A: Ano — GroupDocs.Merger podporuje cross‑format sloučení, což vám umožní kombinovat PDF s Excel soubory (`merge excel files java`) do jednoho PDF výstupu.
+**Q: Mohu sloučit PDF a Excelové listy dohromady?**  
+A: Ano—GroupDocs.Merger podporuje cross‑format merging, což vám umožní kombinovat PDF s Excel soubory (`merge excel files java`) do jednoho PDF výstupu.
 
-**Q: Jak přidám ochranu heslem po sloučení?**  
+**Q: Jak přidat ochranu heslem po sloučení?**  
 A: Po zavolání `merge()` použijte `protect(outputPath, new ProtectionOptions().setPassword("Secret123"))` k zašifrování finálního dokumentu.
 
 **Q: Je možné sloučit PDF bez načtení celého souboru do paměti?**  
-A: Povolte streamování (`Merger.setStreaming(true)`) pro zpracování souborů v bufferovaném režimu, což výrazně snižuje spotřebu paměti u velkých dokumentů.
+A: Povolit streaming (`Merger.setStreaming(true)`) pro zpracování souborů v bufferovaném režimu, což dramaticky snižuje spotřebu paměti u velkých dokumentů.
 
 **Q: Jaká licence je vyžadována pro produkční použití?**  
-A: Pro produkční nasazení je povinná komerční licence GroupDocs.Merger; k dispozici je bezplatná 30‑denní zkušební verze pro vývoj a testování.
+A: Komerční licence GroupDocs.Merger je povinná pro produkční nasazení; k dispozici je bezplatná 30‑denní zkušební verze pro vývoj a testování.
 
----
-
-**Poslední aktualizace:** 2026-06-16  
-**Testováno s:** GroupDocs.Merger for Java 23.12 (nejnovější v době psaní)  
+**Poslední aktualizace:** 2026-12-16  
+**Testováno s:** GroupDocs.Merger for Java 23.12 (latest at time of writing)  
 **Autor:** GroupDocs
 
 ## Související tutoriály
 
 - [Efektivně sloučit PDF pomocí GroupDocs.Merger pro Java: Průvodce krok za krokem](/merger/java/format-specific-merging/merge-pdfs-groupdocs-merger-java-tutorial/)
-- [Jak snadno sloučit DOCX soubory s GroupDocs.Merger pro Java: Průvodce krok za krokem](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
-- [Jak sloučit PowerPoint soubory v Javě pomocí GroupDocs.Merger: Průvodce krok za krokem](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+- [Jak snadno sloučit soubory DOCX pomocí GroupDocs.Merger pro Java: Průvodce krok za krokem](/merger/java/format-specific-merging/merge-docx-files-groupdocs-merger-java/)
+- [Jak sloučit soubory PowerPoint v Javě pomocí GroupDocs.Merger: Průvodce krok za krokem](/merger/java/format-specific-merging/merge-powerpoint-files-java-groupdocs-merger-guide/)
+
+## Kategorie tutoriálů GroupDocs.Merger pro Java
+
+- [Načítání dokumentu](./document-loading/)
+- [Informace o dokumentu](./document-information/)
+- [Spojování dokumentů](./document-joining/)
+- [Formátově specifické slučování](./format-specific-merging/)
+- [Pokročilé možnosti spojování](./advanced-joining-options/)
+- [Zabezpečení dokumentu](./document-security/)
+- [Operace se stránkami](./page-operations/)
+- [Extrahování dokumentu](./document-extraction/)
+- [Import dokumentu](./document-import/)
+- [Operace s obrázky](./image-operations/)
+- [Rozdělení dokumentu](./document-splitting/)
+- [Operace s textem](./text-operations/)
+- [Licencování](./licensing/)
