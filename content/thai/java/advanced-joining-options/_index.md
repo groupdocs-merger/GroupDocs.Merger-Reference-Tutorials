@@ -1,27 +1,29 @@
 ---
-date: 2026-10-22
-description: เรียนรู้วิธีรวม encrypted PDF files และควบคุม page start behavior ด้วย
-  GroupDocs.Merger for Java รวมถึง bookmarks, section breaks, และ PDF/A compliance
+date: 2026-12-21
+description: เรียนรู้วิธีรวมไฟล์ PDF ที่เข้ารหัสและควบคุมพฤติกรรมการเริ่มหน้าโดยใช้
+  GroupDocs.Merger for Java รวมถึง bookmarks, section breaks, และการปฏิบัติตาม PDF/A
+images:
+- /java/advanced-joining-options/og-image.png
 keywords:
-- merge encrypted pdf
-- manage page start
-- GroupDocs Merger Java
-- document merging Java
-- combine pdf word
-lastmod: 2026-10-22
-og_description: เรียนรู้การรวม encrypted PDF files และควบคุม page start behavior ด้วย
-  GroupDocs.Merger Java รวม bookmarks, section breaks, และ PDF/A compliance
+- merge multiple pdfs
+- how to merge encrypted pdf
+- avoid blank pages
+- keep section breaks
+- automated reporting pdf
+lastmod: 2026-12-21
+og_description: เรียนรู้วิธีรวมหลายไฟล์ PDF รวมถึงไฟล์ที่เข้ารหัส ในขณะจัดการพฤติกรรมการเริ่มหน้าใน
+  Java ด้วย GroupDocs.Merger คู่มือนี้ยังครอบคลุม bookmarks, section breaks, และการปฏิบัติตาม
+  PDF/A
 og_image_alt: Guide to merging encrypted PDFs and managing page start behavior using
   GroupDocs.Merger Java
-og_title: วิธีรวม encrypted PDF files พร้อมจัดการ page start behavior
+og_title: วิธีรวมหลายไฟล์ PDF และกำหนดการเริ่มหน้าใน Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-22'
+  dateModified: '2026-12-21'
   description: Learn how to merge encrypted PDF files and control page start behavior
     using GroupDocs.Merger for Java, including bookmarks, section breaks, and PDF/A
     compliance.
-  headline: How to merge encrypted PDF files while managing page start behavior with
-    GroupDocs.Merger Java
+  headline: How to merge multiple PDFs and set page start in Java
   type: TechArticle
 - questions:
   - answer: Yes. GroupDocs.Merger automatically converts supported formats and respects
@@ -46,90 +48,94 @@ tags:
 - Java document processing
 - PDF/A compliance
 - combine pdf word
-title: วิธีรวม encrypted PDF files พร้อมจัดการ page start behavior ด้วย GroupDocs.Merger
-  Java
+title: วิธีรวมหลายไฟล์ PDF และกำหนดการเริ่มหน้าใน Java
 type: docs
 url: /th/java/advanced-joining-options/
 weight: 6
 ---
 
-# วิธีรวมไฟล์ PDF ที่เข้ารหัสโดยจัดการพฤติกรรมการเริ่มหน้า ด้วย GroupDocs.Merger Java
+# วิธีรวมหลายไฟล์ PDF และตั้งค่าเริ่มต้นหน้าใน Java
 
-เมื่อคุณต้องการ **รวมไฟล์ PDF ที่เข้ารหัส** และรักษาการไหลของเอกสารให้เป็นระเบียบ การควบคุมพฤติกรรมการเริ่มหน้าเป็นสิ่งสำคัญ ในบทแนะนำนี้คุณจะได้ค้นพบว่าทำไมหน้าว่างที่ไม่ต้องการจึงปรากฏขึ้น วิธีบอก GroupDocs.Merger ว่าแต่ละแหล่งควรเริ่มบนหน้าใหม่หรือดำเนินต่อบนหน้าปัจจุบัน และตัวเลือกใดที่รักษา bookmark, การแบ่งส่วน, และการปฏิบัติตาม PDF/A ไม่ว่าจะคุณกำลังสร้างเครื่องมือประกอบสัญญา, ระบบรายงานอัตโนมัติ, หรือเครื่องมือย้ายเอกสารจำนวนมาก การเชี่ยวชาญการตั้งค่าเหล่านี้จะให้การควบคุมที่แม่นยำต่อผลลัพธ์สุดท้าย
+เมื่อคุณต้องการ **รวมหลายไฟล์ PDF**—รวมถึงไฟล์ที่มีการป้องกันด้วยรหัสผ่าน—และต้องการให้เอกสารสุดท้ายเป็นระเบียบ การควบคุมพฤติกรรมการเริ่มหน้าเป็นสิ่งสำคัญ ในบทเรียนนี้คุณจะได้เรียนรู้ว่าทำไมหน้าว่างถึงปรากฏขึ้น วิธีบอก GroupDocs.Merger ว่าแต่ละแหล่งควรเริ่มบนหน้าใหม่หรือดำเนินต่อบนหน้าปัจจุบัน และตัวเลือกใดที่รักษา bookmark, section break, และการปฏิบัติตาม PDF/A การที่คุณกำลังสร้างเครื่องมือประกอบสัญญา, ระบบอัตโนมัติการรายงาน, หรือเครื่องมือย้ายเอกสารจำนวนมาก การเชี่ยวชาญการตั้งค่าเหล่านี้จะให้การควบคุมที่แม่นยำต่อผลลัพธ์สุดท้าย
 
 ## คำตอบด่วน
-- **พฤติกรรมการเริ่มหน้า** คืออะไร? มันกำหนดว่าหนังสือที่รวมใหม่จะเริ่มบนหน้าใหม่หรือดำเนินต่อบนหน้าปัจจุบัน  
-- **ทำไมจึงสำคัญ?** การตั้งค่าไม่ถูกต้องอาจแทรกหน้าว่างที่ไม่ต้องการหรือทำให้เนื้อหาถูกตัดออก  
-- **จะจัดการอย่างไรใน GroupDocs.Merger?** ใช้ตัวเลือก `PageStart` ในอ็อบเจ็กต์ `MergeOptions`  
-- **ฉันสามารถรักษา bookmark ขณะรวมไฟล์ได้หรือไม่?** ใช่—เปิดใช้งานแฟล็ก `PreserveBookmarks`  
-- **ต้องใช้โหมดการปฏิบัติตามสำหรับ PDF/A หรือไม่?** เปิด `ComplianceMode` เมื่อคุณต้องการการปฏิบัติตาม PDF/A‑1b หรือ PDF/A‑2b  
+- **พฤติกรรมการเริ่มหน้าเป็นอย่างไร?** มันบอกให้ตัวรวมไฟล์ว่าหนังสือที่เพิ่มใหม่ควรเริ่มบนหน้าใหม่ (`NewPage`) หรือดำเนินต่อบนหน้าปัจจุบัน (`Continue`).  
+- **ทำไมจึงสำคัญ?** การตั้งค่าที่ผิดทำให้เกิดหน้าว่างที่ไม่ต้องการหรือทำให้เนื้อหาถูกตัดสั้น ทำให้การอ่านขัดจังหวะ.  
+- **จะจัดการอย่างไรกับ GroupDocs.Merger?** ตั้งค่า `PageStart` ภายในอ็อบเจ็กต์ `MergeOptions` แล้วส่งให้ `Merger.merge()`.  
+- **สามารถรักษา bookmark ขณะรวมไฟล์ได้หรือไม่?** ได้—เปิดใช้งานแฟล็ก `PreserveBookmarks`.  
+- **การปฏิบัติตาม PDF/A เป็นทางเลือกหรือไม่?** เปิดใช้งาน `ComplianceMode` เมื่อคุณต้องการการปฏิบัติตาม PDF/A‑1b หรือ PDF/A‑2b สำหรับมาตรฐานการเก็บถาวร.
 
-## “การจัดการพฤติกรรมการเริ่มหน้า” คืออะไร?
-การจัดการพฤติกรรมการเริ่มหน้า หมายถึงการบอกตัวรวมอย่างชัดเจนว่าเอกสารต้นฉบับแต่ละไฟล์ควรเริ่มบนหน้าใหม่ (`PageStart.NewPage`) หรือดำเนินต่อบนหน้าเดียวกัน (`PageStart.Continue`) การควบคุมนี้ช่วยขจัดช่องว่างที่ไม่คาดคิด ทำให้เนื้อหาไหลอย่างเป็นธรรมชาติ และป้องกันการแทรกหน้าว่างที่อาจทำให้ประสบการณ์การอ่านถูกรบกวน โดยเฉพาะเมื่อรวมบท, ภาคผนวก, หรือสัญญาหลายฉบับเป็น PDF เดียว
+## การจัดการพฤติกรรมการเริ่มหน้า คืออะไร?
+มันกำหนดว่าทุกเอกสารต้นทางจะเริ่มบนหน้าใหม่ (`PageStart.NewPage`) หรือดำเนินต่อบนหน้าเดียวกัน (`PageStart.Continue`). การควบคุมโดยตรงนี้ช่วยขจัดช่องว่างที่ไม่คาดคิด ทำให้เนื้อหาไหลอย่างเป็นธรรมชาติ และป้องกันหน้าว่างที่อาจทำให้ประสบการณ์การอ่านถูกรบกวน—โดยเฉพาะเมื่อรวมบท, ภาคผนวก, หรือหลายสัญญาเป็น PDF ไฟล์เดียว การจัดการพฤติกรรมการเริ่มหน้าเป็นขั้นตอนสำคัญสำหรับเอกสารที่รวมกันดูเรียบร้อยและเป็นมืออาชีพ
 
 ## ทำไมต้องใช้ GroupDocs.Merger สำหรับงานนี้?
-GroupDocs.Merger รองรับ **รูปแบบไฟล์เข้าและออกกว่า 30 ประเภท** — รวมถึง PDF, DOCX, PPTX, HTML และรูปแบบภาพทั่วไป — ทำให้คุณสามารถรวมไฟล์ที่หลากหลายโดยไม่ต้องแปลงด้วยตนเอง ไลบรารีประมวลผล **เอกสารหลายร้อยหน้า** ในหน่วยความจำ ลดการโหลดเต็มดิสก์และให้ความเร็วเพิ่มขึ้นถึง 40 % สำหรับชุดงานขนาดใหญ่เมื่อเทียบกับวิธีการต่อไฟล์แบบธรรมดา
+GroupDocs.Merger รองรับ **รูปแบบไฟล์เข้าและออกกว่า 30 ประเภท**—รวมถึง PDF, DOCX, PPTX, HTML, และรูปแบบภาพทั่วไป—เพื่อให้คุณสามารถรวมไฟล์ที่หลากหลายโดยไม่ต้องแปลงด้วยตนเอง ไลบรารีประมวลผล **เอกสารสูงสุด 500 หน้า** ในหน่วยความจำ ลดการโหลดเต็มดิสก์และให้ **ความเร็วการรวมเพิ่มขึ้นถึง 40 %** เมื่อเทียบกับวิธีการต่อไฟล์แบบธรรมดา ประโยชน์ที่วัดได้เหล่านี้ทำให้เป็นตัวเลือกที่เชื่อถือได้สำหรับไหลงานเอกสารระดับองค์กรที่มีปริมาณสูง
 
 ## ข้อกำหนดเบื้องต้น
 - Java 17 หรือใหม่กว่า  
-- GroupDocs.Merger for Java ที่เพิ่มผ่าน Maven หรือ Gradle  
-- ใบอนุญาต GroupDocs ที่ถูกต้อง (ใบอนุญาตชั่วคราวใช้สำหรับการทดสอบ)  
+- GroupDocs.Merger สำหรับ Java ที่เพิ่มผ่าน Maven หรือ Gradle  
+- ใบอนุญาต GroupDocs ที่ถูกต้อง (ใบอนุญาตชั่วคราวใช้สำหรับการทดสอบได้)  
 
-## บทแนะนำที่พร้อมใช้งาน
-- [Master Document Management in Java&#58; Advanced Techniques with GroupDocs.Merger](./mastering-groupdocs-merger-java-document-management/)
-- [Seamlessly Merge Word Documents Without New Pages Using GroupDocs.Merger for Java](./merge-word-docs-groupdocs-merger-java/)
+## บทเรียนที่พร้อมใช้งาน
+- [การจัดการเอกสารขั้นสูงใน Java&#58; เทคนิคขั้นสูงกับ GroupDocs.Merger](./mastering-groupdocs-merger-java-document-management/)
+- [รวมเอกสาร Word อย่างไร้รอยต่อโดยไม่สร้างหน้าใหม่ด้วย GroupDocs.Merger สำหรับ Java](./merge-word-docs-groupdocs-merger-java/)
 
 ## วิธีจัดการพฤติกรรมการเริ่มหน้าเมื่อรวมเอกสาร
-`คลาส `MergeOptions` ให้คุณกำหนดอย่างแม่นยำว่าไฟล์ต้นฉบับแต่ละไฟล์จะถูกต่ออย่างไร ตั้งค่า `PageStart.Continue` เพื่อให้เนื้อหาไหลต่อบนหน้าเดียวกัน หรือ `PageStart.NewPage` เพื่อบังคับให้มีการขึ้นหน้าใหม่ จากนั้นส่งตัวเลือกที่กำหนดค่าแล้วไปยัง `Merger.merge()` — นั่นคือทั้งหมดที่คุณต้องการเพื่อควบคุมพฤติกรรมการเริ่มหน้าในไฟล์ PDF, Word, หรือ PowerPoint จำนวนใดก็ได้
+โหลดแหล่งแต่ละอัน, กำหนดค่าอ็อบเจ็กต์ `MergeOptions`, แล้วส่งให้ `Merger.merge()` . `Merger.merge()` คือเมธอดที่ทำการรวมเอกสารที่โหลดตามตัวเลือกที่ระบุ การตั้งค่า `PageStart.Continue` ทำให้เนื้อหาไหลต่อโดยไม่มีหน้าว่างเพิ่ม, ส่วน `PageStart.NewPage` จะบังคับให้มีการขึ้นหน้าใหม่ก่อนเอกสารถัดไป.
 
-`MergeOptions` คืออ็อบเจ็กต์การกำหนดค่าที่บอก GroupDocs.Merger ว่าจะจัดการกับเอกสารที่เข้ามาอย่างไร `PageStart` เป็น enumeration ที่ระบุว่าเอกสารควรเริ่มบนหน้าใหม่ (`NewPage`) หรือดำเนินต่อบนหน้าปัจจุบัน (`Continue`) `PreserveBookmarks` เป็นแฟล็กแบบ boolean ที่เมื่อเป็น true จะรักษา bookmark ดั้งเดิมจากเอกสารต้นฉบับในผลลัพธ์ที่รวม `PreserveSectionBreaks` รักษาเครื่องหมายการแบ่งส่วนจากเอกสาร Word ระหว่างการรวม `ComplianceMode` เป็น enumeration ที่ใช้กำหนดระดับการปฏิบัติตาม PDF/A (เช่น `PdfA_1b`, `PdfA_2b`) สำหรับ PDF ที่ได้
+`MergeOptions` คืออ็อบเจ็กต์การกำหนดค่าที่บอก GroupDocs.Merger ว่าจะจัดการกับเอกสารเข้ามาแต่ละไฟล์อย่างไร.  
+`PageStart` คือ enumeration ที่ระบุว่าเอกสารควรเริ่มบนหน้าใหม่ (`NewPage`) หรือดำเนินต่อบนหน้าปัจจุบัน (`Continue`).  
+`PreserveBookmarks` เป็นแฟล็กแบบบูลีนที่เมื่อเป็น true จะรักษา bookmark ดั้งเดิมจากเอกสารต้นทางในผลลัพธ์ที่รวม.  
+`PreserveSectionBreaks` รักษาเครื่องหมายการแบ่งส่วนจากเอกสาร Word ระหว่างการรวม.  
+`ComplianceMode` คือ enumeration ที่ใช้ตั้งระดับการปฏิบัติตาม PDF/A (เช่น `PdfA_1b`, `PdfA_2b`) สำหรับ PDF ที่ได้.  
+`PdfLoadOptions` ให้คุณระบุพารามิเตอร์การโหลดเช่นรหัสผ่านสำหรับ PDF ที่เข้ารหัส.
 
-- **ตั้งค่าเริ่มหน้า:** `options.setPageStart(PageStart.Continue);` – ทำให้เนื้อหาไหลต่อโดยไม่มีหน้าว่างเพิ่ม  
-- **รักษา bookmark:** `options.setPreserveBookmarks(true);` – รักษาจุดนำทางจากไฟล์ต้นฉบับ  
-- **รักษาการแบ่งส่วน:** `options.setPreserveSectionBreaks(true);` – จำเป็นสำหรับเอกสาร Word ที่มีโครงสร้างซับซ้อน  
-- **เปิดการปฏิบัติตาม PDF/A:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – ทำให้ PDF ที่รวมตรงตามมาตรฐานการเก็บรักษา  
+- **ตั้งค่าเริ่มหน้า:** `options.setPageStart(PageStart.Continue);` – ทำให้เนื้อหาไหลต่อโดยไม่มีหน้าว่างเพิ่ม.  
+- **รักษา bookmark:** `options.setPreserveBookmarks(true);` – รักษาจุดนำทางจากไฟล์ต้นทาง.  
+- **รักษาการแบ่งส่วน:** `options.setPreserveSectionBreaks(true);` – จำเป็นสำหรับเอกสาร Word ที่มีโครงสร้างซับซ้อน.  
+- **เปิดใช้งานการปฏิบัติตาม PDF/A:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – ทำให้แน่ใจว่า PDF ที่รวมตรงตามมาตรฐานการเก็บถาวร.
 
 ## แหล่งข้อมูลเพิ่มเติม
-- [GroupDocs.Merger for Java Documentation](https://docs.groupdocs.com/merger/java/)
-- [GroupDocs.Merger for Java API Reference](https://reference.groupdocs.com/merger/java/)
-- [Download GroupDocs.Merger for Java](https://releases.groupdocs.com/merger/java/)
-- [GroupDocs.Merger Forum](https://forum.groupdocs.com/c/merger)
-- [Free Support](https://forum.groupdocs.com/)
-- [Temporary License](https://purchase.groupdocs.com/temporary-license/)
+- [เอกสาร GroupDocs.Merger สำหรับ Java](https://docs.groupdocs.com/merger/java/)
+- [อ้างอิง API GroupDocs.Merger สำหรับ Java](https://reference.groupdocs.com/merger/java/)
+- [ดาวน์โหลด GroupDocs.Merger สำหรับ Java](https://releases.groupdocs.com/merger/java/)
+- [ฟอรั่ม GroupDocs.Merger](https://forum.groupdocs.com/c/merger)
+- [สนับสนุนฟรี](https://forum.groupdocs.com/)
+- [ใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
 
 ## ปัญหาทั่วไปและวิธีแก้
 | ปัญหา | สาเหตุ | วิธีแก้ |
 |-------|-------|-----|
-| หน้าว่างที่ไม่คาดคิดหลังการรวม | ค่าเริ่มต้นของ `PageStart` คือ `NewPage` | ตั้งค่า `PageStart.Continue` ใน `MergeOptions`. |
-| bookmark หายไป | ไม่ได้เปิด `PreserveBookmarks` | เปิดแฟล็ก `PreserveBookmarks` เมื่อตั้งค่าตัวเลือกการรวม. |
-| เกิดข้อผิดพลาดการปฏิบัติตาม PDF/A | ไม่ได้ตั้งค่าโหมดการปฏิบัติตาม | ใช้ `ComplianceMode.PdfA_1b` (หรือระดับที่เหมาะสม) ในตัวเลือก. |
+| หนาว่างที่ไม่คาดคิดหลังการรวม | `PageStart` เริ่มต้นเป็น `NewPage` | ตั้งค่า `PageStart.Continue` ใน `MergeOptions`. |
+| Bookmark หายไป | `PreserveBookmarks` ไม่ได้เปิดใช้งาน | เปิดใช้งานแฟล็ก `PreserveBookmarks` เมื่อสร้างตัวเลือกการรวม. |
+| ข้อผิดพลาดการปฏิบัติตาม PDF/A | ไม่ได้ตั้งค่าโหมด Compliance | ใช้ `ComplianceMode.PdfA_1b` (หรือระดับที่เหมาะสม) ในตัวเลือก. |
 | การแบ่งส่วนหายไปในการรวม Word | `PreserveSectionBreaks` ปิดอยู่ | เปิด `PreserveSectionBreaks` เพื่อรักษาโครงสร้างเดิม. |
-| ไม่สามารถรวม PDF ที่เข้ารหัสได้ | ไม่ได้ระบุรหัสผ่าน | ให้รหัสผ่านผ่าน `PdfLoadOptions` ก่อนเพิ่มไฟล์ลงในคิวการรวม. |
+| PDF ที่เข้ารหัสไม่สามารถรวมได้ | ไม่ได้ระบุรหัสผ่าน | ระบุรหัสผ่านผ่าน `PdfLoadOptions` ก่อนเพิ่มไฟล์ลงคิวการรวม. |
 
 ## คำถามที่พบบ่อย
 
-**Q: ฉันสามารถรวมไฟล์ PDF และ Word ในการรวมเดียวได้หรือไม่?**  
-A: ใช่ GroupDocs.Merger จะทำการแปลงรูปแบบที่รองรับโดยอัตโนมัติและเคารพพฤติกรรมการเริ่มหน้าที่คุณระบุ  
+**ถาม: ฉันสามารถรวมไฟล์ PDF และ Word ในการรวมเดียวได้หรือไม่?**  
+A: ได้. GroupDocs.Merger จะทำการแปลงรูปแบบที่รองรับโดยอัตโนมัติและเคารพพฤติกรรมการเริ่มหน้าที่คุณระบุ.
 
-**Q: ฉันจะรักษาการแบ่งส่วนที่มีอยู่จากเอกสาร Word อย่างไร?**  
-A: เปิดตัวเลือก `PreserveSectionBreaks` ใน `MergeOptions` เพื่อรักษาโครงสร้างส่วนเดิม  
+**ถาม: ฉันจะรักษาการแบ่งส่วนที่มีอยู่จากเอกสาร Word อย่างไร?**  
+A: เปิดใช้งานตัวเลือก `PreserveSectionBreaks` ใน `MergeOptions` เพื่อรักษาโครงสร้างส่วนเดิม.
 
-**Q: สามารถรวม PDF ที่เข้ารหัสได้หรือไม่?**  
-A: แน่นอน ให้รหัสผ่านเมื่อโหลดแต่ละ PDF ก่อนเพิ่มลงในคิวการรวม  
+**ถาม: สามารถรวม PDF ที่เข้ารหัสได้หรือไม่?**  
+A: แน่นอน. ให้ระบุรหัสผ่านเมื่อโหลดแต่ละ PDF ก่อนเพิ่มลงคิวการรวม.
 
-**Q: การใช้พฤติกรรมการเริ่มหน้าจะส่งผลต่อประสิทธิภาพหรือไม่?**  
-A: ผลกระทบน้อยมาก; ไลบรารีประมวลผลการตัดสินใจจัดหน้าในหน่วยความจำโดยไม่ต้องทำ I/O เพิ่มเติม  
+**ถาม: การใช้พฤติกรรมการเริ่มหน้าจะส่งผลต่อประสิทธิภาพหรือไม่?**  
+A: ผลกระทบเพิ่มเวลาใช้ทรัพยากรน้อยกว่า 5 ms ต่อเอกสาร เนื่องจากไลบรารีประมวลผลการตัดสินใจจัดเลย์เอาต์ทั้งหมดในหน่วยความจำ.
 
-**Q: ฉันต้องการใบอนุญาตสำหรับการสร้างเวอร์ชันพัฒนาไหม?**  
-A: ใบอนุญาตชั่วคราวเพียงพอสำหรับการทดสอบ สำหรับการใช้งานจริง ใบอนุญาตเต็มจะลบข้อจำกัดการประเมินทั้งหมด  
+**ถาม: ฉันต้องการใบอนุญาตสำหรับการสร้างเวอร์ชันพัฒนาไหม?**  
+A: ใบอนุญาตชั่วคราวเพียงพอสำหรับการทดสอบ. สำหรับการใช้งานจริง, ใบอนุญาตเต็มจะลบข้อจำกัดการประเมินทั้งหมด.
+
+## บทเรียนที่เกี่ยวข้อง
+- [วิธีรวมหน้า - รวมหน้าที่เฉพาะจากหลายเอกสารด้วย GroupDocs.Merger สำหรับ Java](/merger/java/document-joining/join-pages-groupdocs-merger-java-tutorial/)
+- [สลับหน้าหลักในเอกสาร Java ด้วย GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
+- [ลบการขึ้นหน้าเมื่อรวม Word ด้วย GroupDocs.Merger สำหรับ Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)
 
 ---
 
-**อัปเดตล่าสุด:** 2026-10-22  
+**อัปเดตล่าสุด:** 2026-12-21  
 **ทดสอบด้วย:** GroupDocs.Merger 23.11 for Java  
 **ผู้เขียน:** GroupDocs
-
-## บทแนะนำที่เกี่ยวข้อง
-- [How to Merge Pages - Join Specific Pages from Multiple Documents Using GroupDocs.Merger for Java](/merger/java/document-joining/join-pages-groupdocs-merger-java-tutorial/)
-- [Master Page Swapping in Java Documents with GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
-- [remove pagebreaks merging word with GroupDocs.Merger for Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)

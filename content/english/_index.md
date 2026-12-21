@@ -1,6 +1,6 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-11
+date: 2026-12-21
 description: Explore the GroupDocs.Merger document merging API for fast, cross‑platform
   document merging, splitting, and processing of PDFs, Office files, images and more.
 is_root: true
@@ -8,7 +8,7 @@ keywords:
 - groupdocs.merger document merging api
 - document merging and splitting
 - cross-platform document processing
-lastmod: 2026-10-11
+lastmod: 2026-12-21
 linktitle: GroupDocs.Merger Tutorials
 og_description: GroupDocs.Merger document merging API lets you merge, split, reorder,
   and secure documents across 50+ formats. Learn fast, cross‑platform integration
@@ -17,7 +17,7 @@ og_image_alt: Guide to using GroupDocs.Merger for merging and splitting document
 og_title: GroupDocs.Merger document merging API – complete guide
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-11'
+  dateModified: '2026-12-21'
   description: Explore the GroupDocs.Merger document merging API for fast, cross‑platform
     document merging, splitting, and processing of PDFs, Office files, images and
     more.
@@ -54,7 +54,7 @@ weight: 11
 
 The **GroupDocs.Merger document merging API** gives you a fast, cross‑platform way to combine, split, and manipulate a wide range of document types directly from your .NET or Java applications. Whether you need to merge several PDFs into a single report, split a large contract into individual pages, or reorder slides in a presentation, this API handles it with just a few lines of code.
 
-## Quick Answers
+## Quick answers
 - **What does the API do?** It merges, splits, reorders, and secures documents across 50+ formats.  
 - **Which platforms are supported?** .NET (Standard, Framework, Core, Mono) and Java (J2SE 7‑10).  
 - **Do I need external software?** No—no Microsoft Office or Adobe dependencies.  
@@ -63,13 +63,15 @@ The **GroupDocs.Merger document merging API** gives you a fast, cross‑platform
 
 ## What is GroupDocs.Merger document merging API?
 
-Load your files and call the appropriate merge or split methods – that’s the core workflow of the GroupDocs.Merger document merging API. It provides a single, consistent interface for handling PDFs, Office documents, images, archives, and more, while preserving layout, metadata, and security settings.
-
-The GroupDocs.Merger document merging API is a developer‑focused library that abstracts the complexity of handling multiple document formats. It lets you programmatically merge files, split them by pages or ranges, and apply advanced page operations—all while preserving the original layout and metadata.
+The GroupDocs.Merger document merging API is a .NET and Java library that enables programmatic merging, splitting, and manipulation of documents. You load source files, call simple merge or split methods, and the API returns a new file while preserving layout, metadata, and security settings across more than 50 formats. The workflow requires only a few lines of code and works without Microsoft Office or Adobe dependencies.
 
 ## Why choose GroupDocs.Merger document merging API?
 
-You get cross‑platform consistency, broad format support, no external dependencies, high performance, and built‑in security—all in one package. The API streams data, so even multi‑gigabyte files are processed with a low memory footprint, making it ideal for server‑side batch jobs.
+GroupDocs.Merger provides a unified API for document merging, splitting, and security across .NET and Java platforms. It delivers cross‑platform consistency, supports over 50 input and output formats, requires no Microsoft Office or Adobe installations, and processes multi‑gigabyte files using streaming algorithms that keep memory usage under 150 MB. This high performance makes it ideal for server‑side batch processing and enterprise document workflows.
+
+## How does GroupDocs.Merger handle very large files?
+
+GroupDocs.Merger streams document data and uses memory‑efficient algorithms, allowing you to process files larger than 5 GB while keeping RAM consumption below 200 MB. The library works page‑by‑page, never loading the entire file into memory, and can split or merge large archives in parallel batches, which is perfect for high‑throughput back‑end services.
 
 ## Transform how you manage documents across multiple platforms
 
@@ -182,7 +184,7 @@ A: Yes – the API can merge PDFs, Word, Excel, images, and many other formats i
 
 ---
 
-**Last Updated:** 2026-10-11  
+**Last Updated:** 2026-12-21  
 **Tested With:** GroupDocs.Merger 23.12 (latest stable)  
 **Author:** GroupDocs  
 

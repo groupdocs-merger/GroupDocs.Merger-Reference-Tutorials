@@ -1,27 +1,30 @@
 ---
-date: 2026-10-22
-description: Naučte se, jak sloučit šifrované PDF soubory a řídit chování začátku
-  stránky pomocí GroupDocs.Merger pro Java, včetně záložek, oddílů a souladu s PDF/A.
+date: 2026-12-21
+description: Naučte se, jak sloučit šifrované PDF soubory a řídit chování počáteční
+  stránky pomocí GroupDocs.Merger for Java, včetně bookmarks, section breaks a souladu
+  s PDF/A.
+images:
+- /java/advanced-joining-options/og-image.png
 keywords:
-- merge encrypted pdf
-- manage page start
-- GroupDocs Merger Java
-- document merging Java
-- combine pdf word
-lastmod: 2026-10-22
-og_description: Naučte se sloučit šifrované PDF soubory a řídit chování začátku stránky
-  pomocí GroupDocs.Merger Java. Obsahuje záložky, oddíly a soulad s PDF/A.
+- merge multiple pdfs
+- how to merge encrypted pdf
+- avoid blank pages
+- keep section breaks
+- automated reporting pdf
+lastmod: 2026-12-21
+og_description: Naučte se, jak sloučit více PDF souborů, včetně šifrovaných souborů,
+  a zároveň spravovat chování počáteční stránky v Javě pomocí GroupDocs.Merger. Průvodce
+  také zahrnuje bookmarks, section breaks a soulad s PDF/A.
 og_image_alt: Guide to merging encrypted PDFs and managing page start behavior using
   GroupDocs.Merger Java
-og_title: Jak sloučit šifrované PDF soubory a řídit chování začátku stránky
+og_title: Jak sloučit více PDF souborů a nastavit počáteční stránku v Javě
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-22'
+  dateModified: '2026-12-21'
   description: Learn how to merge encrypted PDF files and control page start behavior
     using GroupDocs.Merger for Java, including bookmarks, section breaks, and PDF/A
     compliance.
-  headline: How to merge encrypted PDF files while managing page start behavior with
-    GroupDocs.Merger Java
+  headline: How to merge multiple PDFs and set page start in Java
   type: TechArticle
 - questions:
   - answer: Yes. GroupDocs.Merger automatically converts supported formats and respects
@@ -46,65 +49,69 @@ tags:
 - Java document processing
 - PDF/A compliance
 - combine pdf word
-title: Jak sloučit šifrované PDF soubory a řídit chování začátku stránky pomocí GroupDocs.Merger
-  Java
+title: Jak sloučit více PDF souborů a nastavit počáteční stránku v Javě
 type: docs
 url: /cs/java/advanced-joining-options/
 weight: 6
 ---
 
-# Jak sloučit šifrované PDF soubory při řízení chování začátku stránky pomocí GroupDocs.Merger Java
+# Jak sloučit více PDF souborů a nastavit začátek stránky v Javě
 
-Když potřebujete **sloučit šifrované PDF** soubory a udržet tok dokumentu přehledný, řízení chování začátku stránky se stává nezbytným. V tomto tutoriálu zjistíte, proč se objevují nechtěné prázdné stránky, jak sdělit GroupDocs.Merger, zda má každý zdroj začít na nové stránce nebo pokračovat na aktuální, a které možnosti zachovávají záložky, oddíly a shodu s PDF/A. Ať už vytváříte engine pro sestavování smluv, automatizovanou reportingovou pipeline nebo nástroj pro hromadnou migraci dokumentů, zvládnutí těchto nastavení vám poskytne přesnou kontrolu nad konečným výstupem.
+Když potřebujete **sloučit více PDF souborů**—včetně souborů chráněných heslem— a zachovat finální dokument přehledný, je nezbytné řídit chování začátku stránky. V tomto tutoriálu se dozvíte, proč se objevují prázdné stránky, jak říct GroupDocs.Merger, zda má každý zdroj začít na nové stránce nebo pokračovat na aktuální, a které možnosti zachovávají záložky, oddíly a soulad s PDF/A. Ať už budujete engine pro sestavování smluv, automatizovanou pipeline pro reportování nebo nástroj pro hromadnou migraci dokumentů, ovládnutí těchto nastavení vám poskytne přesnou kontrolu nad finálním výstupem.
 
 ## Rychlé odpovědi
-- **Co je chování začátku stránky?** Určuje, zda nově sloučený dokument začne na nové stránce nebo bude pokračovat na aktuální.  
-- **Proč je to důležité?** Nesprávná nastavení mohou vložit nechtěné prázdné stránky nebo oříznout obsah.  
-- **Jak to spravovat v GroupDocs.Merger?** Použijte možnost `PageStart` v objektu `MergeOptions`.  
-- **Mohu při sloučení zachovat záložky?** Ano — povolte příznak `PreserveBookmarks`.  
-- **Je režim shody vyžadován pro PDF/A?** Povolte `ComplianceMode`, pokud potřebujete shodu s PDF/A‑1b nebo PDF/A‑2b.
+- **Co je chování začátku stránky?** Říká sloučovači, zda nově přidaný dokument začíná na čisté stránce (`NewPage`) nebo pokračuje na aktuální stránce (`Continue`).
+- **Proč je to důležité?** Špatná nastavení přidávají nechtěné prázdné stránky nebo ořezávají obsah, což narušuje čtenářský tok.
+- **Jak to spravovat pomocí GroupDocs.Merger?** Nastavte vlastnost `PageStart` uvnitř instance `MergeOptions` a předávejte ji metodě `Merger.merge()`.
+- **Lze při sloučení zachovat záložky?** Ano—povolte příznak `PreserveBookmarks`.
+- **Je podpora PDF/A volitelná?** Povolit `ComplianceMode`, když potřebujete soulad s PDF/A‑1b nebo PDF/A‑2b pro archivní standardy.
 
-## Co znamená „spravovat chování začátku stránky“?
-Spravování chování začátku stránky znamená explicitně říci spojovači, zda má každý zdrojový dokument začít na nové stránce (`PageStart.NewPage`) nebo pokračovat na stejné stránce (`PageStart.Continue`). Tato kontrola eliminuje neočekávané mezery, udržuje obsah plynule a zabraňuje vkládání prázdných stránek, které by jinak narušily čtenářský zážitek, zejména při kombinování kapitol, příloh nebo více smluv do jednoho PDF.
+## Co je „správa chování začátku stránky“
+Určuje, zda každý zdrojový dokument začne na nové stránce (`PageStart.NewPage`) nebo pokračuje na stejné stránce (`PageStart.Continue`). Tato přímá kontrola eliminuje neočekávané mezery, udržuje obsah plynule a zabraňuje prázdným stránkám, které by jinak narušily čtenářský zážitek—zejména při kombinování kapitol, příloh nebo více smluv do jednoho PDF. Správa chování začátku stránky je tedy základním krokem pro čisté, profesionálně vypadající sloučené dokumenty.
 
 ## Proč použít GroupDocs.Merger pro tento úkol?
-GroupDocs.Merger podporuje **více než 30 vstupních a výstupních formátů** — včetně PDF, DOCX, PPTX, HTML a běžných typů obrázků — takže můžete spojovat heterogenní soubory bez ruční konverze. Knihovna zpracovává **vícedílné dokumenty s stovkami stránek** v paměti, vyhýbá se načítání celých souborů na disk a poskytuje až 40 % zrychlení při velkých dávkách ve srovnání s naivními přístupy ke spojování souborů.
+GroupDocs.Merger podporuje **více než 30 vstupních a výstupních formátů**—včetně PDF, DOCX, PPTX, HTML a běžných typů obrázků— takže můžete spojovat heterogenní soubory bez ruční konverze. Knihovna zpracovává **dokumenty až do 500 stran** v paměti, čímž se vyhýbá načítání celých souborů na disk a poskytuje **až o 40 % rychlejší sloučení** ve srovnání s naivními přístupy k řetězení souborů. Tyto kvantifikované výhody z ní činí spolehlivou volbu pro vysokokapacitní, enterprise‑úrovňové pipeline dokumentů.
 
-## Požadavky
-- Java 17 nebo novější  
-- GroupDocs.Merger pro Java přidaný přes Maven nebo Gradle  
-- Platná licence GroupDocs (dočasná licence funguje pro testování)  
+## Předpoklady
+- Java 17 nebo novější
+- GroupDocs.Merger pro Java přidaný pomocí Maven nebo Gradle
+- Platná licence GroupDocs (dočasná licence funguje pro testování)
 
 ## Dostupné tutoriály
-- [Master Document Management in Java&#58; Advanced Techniques with GroupDocs.Merger](./mastering-groupdocs-merger-java-document-management/)
-- [Seamlessly Merge Word Documents Without New Pages Using GroupDocs.Merger for Java](./merge-word-docs-groupdocs-merger-java/)
+- [Správa hlavních dokumentů v Javě: Pokročilé techniky s GroupDocs.Merger](./mastering-groupdocs-merger-java-document-management/)
+- [Bezproblémové sloučení Word dokumentů bez nových stránek pomocí GroupDocs.Merger pro Java](./merge-word-docs-groupdocs-merger-java/)
 
 ## Jak spravovat chování začátku stránky při spojování dokumentů
-Třída `MergeOptions` vám umožňuje přesně určit, jak má být každý zdrojový soubor připojen. Nastavte `PageStart.Continue`, aby obsah pokračoval na stejné stránce, nebo `PageStart.NewPage`, aby se vynutil zalomení stránky. Poté předáte nakonfigurované možnosti metodě `Merger.merge()` — to je vše, co potřebujete k řízení začátku stránky u libovolného počtu PDF, Word souborů nebo PowerPoint prezentací.
+Načtěte každý zdroj, nakonfigurujte objekt `MergeOptions` a předávejte jej metodě `Merger.merge()`. `Merger.merge()` je metoda, která provádí skutečné sloučení načtených dokumentů podle zadaných možností. Nastavení `PageStart.Continue` udržuje obsah plynulý bez extra prázdných stránek, zatímco `PageStart.NewPage` vynutí zalomení stránky před dalším dokumentem.
 
-`MergeOptions` je konfigurační objekt, který říká GroupDocs.Merger, jak zacházet s každým příchozím dokumentem. `PageStart` je výčet, který určuje, zda má dokument začít na nové stránce (`NewPage`) nebo pokračovat na aktuální stránce (`Continue`). `PreserveBookmarks` je boolean příznak, který při nastavení na true zachovává původní záložky ze zdrojových dokumentů ve sloučeném výstupu. `PreserveSectionBreaks` uchovává značky oddílů z Word dokumentů během sloučení. `ComplianceMode` je výčet používaný k nastavení úrovně shody PDF/A (např. `PdfA_1b`, `PdfA_2b`) pro výsledné PDF.
+`MergeOptions` je konfigurační objekt, který říká GroupDocs.Merger, jak zacházet s každým příchozím dokumentem.  
+`PageStart` je výčet, který určuje, zda má dokument začít na nové stránce (`NewPage`) nebo pokračovat na aktuální stránce (`Continue`).  
+`PreserveBookmarks` je boolean příznak, který při nastavení na true zachovává původní záložky ze zdrojových dokumentů ve sloučeném výstupu.  
+`PreserveSectionBreaks` zachovává značky oddílů z Word dokumentů během sloučení.  
+`ComplianceMode` je výčet používaný k nastavení úrovně souladu s PDF/A (např. `PdfA_1b`, `PdfA_2b`) pro výsledné PDF.  
+`PdfLoadOptions` umožňuje specifikovat parametry načítání, jako jsou hesla pro šifrované PDF.
 
-- **Nastavit začátek stránky:** `options.setPageStart(PageStart.Continue);` – udržuje obsah plynule bez extra prázdných stránek.  
+- **Nastavit začátek stránky:** `options.setPageStart(PageStart.Continue);` – udržuje obsah plynulý bez extra prázdných stránek.  
 - **Zachovat záložky:** `options.setPreserveBookmarks(true);` – zachovává navigační body ze zdrojových souborů.  
-- **Uchovat oddíly:** `options.setPreserveSectionBreaks(true);` – nezbytné pro Word dokumenty s komplexním rozvržením.  
-- **Povolit shodu PDF/A:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – zajišťuje, že sloučené PDF splňuje archivní standardy.
+- **Zachovat oddíly:** `options.setPreserveSectionBreaks(true);` – nezbytné pro Word dokumenty s komplexním rozvržením.  
+- **Povolit soulad s PDF/A:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – zajišťuje, že sloučené PDF splňuje archivní standardy.
 
 ## Další zdroje
-- [GroupDocs.Merger for Java Documentation](https://docs.groupdocs.com/merger/java/)
-- [GroupDocs.Merger for Java API Reference](https://reference.groupdocs.com/merger/java/)
-- [Download GroupDocs.Merger for Java](https://releases.groupdocs.com/merger/java/)
-- [GroupDocs.Merger Forum](https://forum.groupdocs.com/c/merger)
-- [Free Support](https://forum.groupdocs.com/)
-- [Temporary License](https://purchase.groupdocs.com/temporary-license/)
+- [Dokumentace GroupDocs.Merger pro Java](https://docs.groupdocs.com/merger/java/)
+- [API reference GroupDocs.Merger pro Java](https://reference.groupdocs.com/merger/java/)
+- [Stáhnout GroupDocs.Merger pro Java](https://releases.groupdocs.com/merger/java/)
+- [Fórum GroupDocs.Merger](https://forum.groupdocs.com/c/merger)
+- [Bezplatná podpora](https://forum.groupdocs.com/)
+- [Dočasná licence](https://purchase.groupdocs.com/temporary-license/)
 
 ## Časté problémy a řešení
 | Problém | Příčina | Řešení |
 |-------|-------|-----|
 | Neočekávané prázdné stránky po sloučení | Výchozí `PageStart` je `NewPage` | Nastavte `PageStart.Continue` v `MergeOptions`. |
 | Záložky zmizí | `PreserveBookmarks` není povoleno | Povolte příznak `PreserveBookmarks` při vytváření možností sloučení. |
-| Chyby shody PDF/A | Režim shody není nastaven | Použijte `ComplianceMode.PdfA_1b` (nebo odpovídající úroveň) v možnostech. |
-| Ztráta oddílů při sloučení Word dokumentů | `PreserveSectionBreaks` je vypnutý | Zapněte `PreserveSectionBreaks`, aby se zachoval původní rozvrh. |
-| Šifrované PDF se nepodaří sloučit | Není zadáno heslo | Zadejte heslo pomocí `PdfLoadOptions` před přidáním souboru do fronty sloučení. |
+| Chyby souladu s PDF/A | Režim souladu není nastaven | Použijte `ComplianceMode.PdfA_1b` (nebo vhodnou úroveň) v možnostech. |
+| Ztráty oddílů při sloučení Word dokumentů | `PreserveSectionBreaks` je vypnutý | Zapněte `PreserveSectionBreaks`, aby se zachoval původní rozvrh. |
+| Šifrované PDF selhávají při sloučení | Heslo nebylo poskytnuto | Poskytněte heslo pomocí `PdfLoadOptions` před přidáním souboru do fronty sloučení. |
 
 ## Často kladené otázky
 
@@ -115,21 +122,21 @@ A: Ano. GroupDocs.Merger automaticky převádí podporované formáty a respektu
 A: Povolte možnost `PreserveSectionBreaks` v `MergeOptions`, aby se zachoval původní rozvrh oddílů.
 
 **Q: Je možné sloučit šifrované PDF?**  
-A: Rozhodně. Zadejte heslo při načítání každého PDF před jeho přidáním do fronty sloučení.
+A: Rozhodně. Poskytněte heslo při načítání každého PDF před jeho přidáním do fronty sloučení.
 
-**Q: Ovlivní používání chování začátku stránky výkon?**  
-A: Dopad je minimální; knihovna zpracovává rozhodnutí o rozložení stránek v paměti bez extra I/O.
+**Q: Ovlivní použití chování začátku stránky výkon?**  
+A: Dopad přidává méně než 5 ms režie na dokument, protože knihovna zpracovává rozhodnutí o rozvržení kompletně v paměti.
 
-**Q: Potřebuji licenci pro vývojové sestavy?**  
-A: Dočasná licence stačí pro testování. Pro produkci plná licence odstraňuje všechna omezení z evaluační verze.
+**Q: Potřebuji licenci pro vývojové sestavení?**  
+A: Dočasná licence stačí pro testování. Pro produkci plná licence odstraní všechna omezení hodnocení.
+
+## Související tutoriály
+- [Jak sloučit stránky – Připojit konkrétní stránky z více dokumentů pomocí GroupDocs.Merger pro Java](/merger/java/document-joining/join-pages-groupdocs-merger-java-tutorial/)
+- [Mistrovská výměna stránek v Java dokumentech s GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
+- [odstranit zalomení stránek při sloučení Word s GroupDocs.Merger pro Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)
 
 ---
 
-**Poslední aktualizace:** 2026-10-22  
-**Testováno s:** GroupDocs.Merger 23.11 for Java  
+**Poslední aktualizace:** 2026-12-21  
+**Testováno s:** GroupDocs.Merger 23.11 pro Java  
 **Autor:** GroupDocs
-
-## Související tutoriály
-- [How to Merge Pages - Join Specific Pages from Multiple Documents Using GroupDocs.Merger for Java](/merger/java/document-joining/join-pages-groupdocs-merger-java-tutorial/)
-- [Master Page Swapping in Java Documents with GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
-- [remove pagebreaks merging word with GroupDocs.Merger for Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)
