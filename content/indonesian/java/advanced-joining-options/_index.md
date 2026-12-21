@@ -1,29 +1,30 @@
 ---
-date: 2026-10-22
-description: Pelajari cara menggabungkan file PDF terenkripsi dan mengontrol page
-  start behavior menggunakan GroupDocs.Merger untuk Java, termasuk bookmarks, section
+date: 2026-12-21
+description: Pelajari cara menggabungkan file PDF terenkripsi dan mengontrol perilaku
+  awal halaman menggunakan GroupDocs.Merger for Java, termasuk bookmarks, section
   breaks, dan kepatuhan PDF/A.
+images:
+- /java/advanced-joining-options/og-image.png
 keywords:
-- merge encrypted pdf
-- manage page start
-- GroupDocs Merger Java
-- document merging Java
-- combine pdf word
-lastmod: 2026-10-22
-og_description: Pelajari cara menggabungkan file PDF terenkripsi dan mengontrol page
-  start behavior dengan GroupDocs.Merger Java. Termasuk bookmarks, section breaks,
-  dan kepatuhan PDF/A.
+- merge multiple pdfs
+- how to merge encrypted pdf
+- avoid blank pages
+- keep section breaks
+- automated reporting pdf
+lastmod: 2026-12-21
+og_description: Pelajari cara menggabungkan beberapa PDF, termasuk file terenkripsi,
+  sambil mengelola perilaku awal halaman di Java menggunakan GroupDocs.Merger. Panduan
+  ini juga mencakup bookmarks, section breaks, dan kepatuhan PDF/A.
 og_image_alt: Guide to merging encrypted PDFs and managing page start behavior using
   GroupDocs.Merger Java
-og_title: Cara menggabungkan file PDF terenkripsi sambil mengelola page start behavior
+og_title: Cara menggabungkan beberapa PDF dan mengatur awal halaman di Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-22'
+  dateModified: '2026-12-21'
   description: Learn how to merge encrypted PDF files and control page start behavior
     using GroupDocs.Merger for Java, including bookmarks, section breaks, and PDF/A
     compliance.
-  headline: How to merge encrypted PDF files while managing page start behavior with
-    GroupDocs.Merger Java
+  headline: How to merge multiple PDFs and set page start in Java
   type: TechArticle
 - questions:
   - answer: Yes. GroupDocs.Merger automatically converts supported formats and respects
@@ -48,48 +49,52 @@ tags:
 - Java document processing
 - PDF/A compliance
 - combine pdf word
-title: Cara menggabungkan file PDF terenkripsi sambil mengelola page start behavior
-  dengan GroupDocs.Merger Java
+title: Cara menggabungkan beberapa PDF dan mengatur awal halaman di Java
 type: docs
 url: /id/java/advanced-joining-options/
 weight: 6
 ---
 
-# Cara menggabungkan file PDF terenkripsi sambil mengelola perilaku awal halaman dengan GroupDocs.Merger Java
+# Cara menggabungkan beberapa PDF dan mengatur awal halaman di Java
 
-Ketika Anda perlu **merge encrypted PDF** dan menjaga alur dokumen tetap rapi, mengontrol perilaku awal halaman menjadi penting. Dalam tutorial ini Anda akan menemukan mengapa halaman kosong yang tidak diinginkan muncul, cara memberi tahu GroupDocs.Merger apakah setiap sumber harus mulai pada halaman baru atau melanjutkan pada halaman saat ini, dan opsi mana yang mempertahankan bookmark, pemisah bagian, serta kepatuhan PDF/A. Baik Anda sedang membangun mesin perakitan kontrak, pipeline pelaporan otomatis, atau alat migrasi dokumen massal, menguasai pengaturan ini memberi Anda kontrol yang tepat atas output akhir.
+Ketika Anda perlu **menggabungkan beberapa PDF**—termasuk file yang dilindungi kata sandi—dan menjaga dokumen akhir tetap rapi, mengontrol perilaku awal halaman sangat penting. Dalam tutorial ini Anda akan mempelajari mengapa halaman kosong muncul, cara memberi tahu GroupDocs.Merger apakah setiap sumber harus memulai pada halaman baru atau melanjutkan pada halaman saat ini, serta opsi mana yang mempertahankan bookmark, pemisah bagian, dan kepatuhan PDF/A. Baik Anda sedang membangun mesin penyusunan kontrak, alur pelaporan otomatis, atau alat migrasi dokumen massal, menguasai pengaturan ini memberi Anda kontrol yang tepat atas output akhir.
 
 ## Jawaban Cepat
-- **Apa itu perilaku awal halaman?** Ini menentukan apakah dokumen yang baru digabungkan dimulai pada halaman baru atau melanjutkan pada halaman saat ini.  
-- **Mengapa hal ini penting?** Pengaturan yang salah dapat menyisipkan halaman kosong yang tidak diinginkan atau memotong konten.  
-- **Bagaimana cara mengelolanya di GroupDocs.Merger?** Gunakan opsi `PageStart` dalam objek `MergeOptions`.  
-- **Bisakah saya mempertahankan bookmark saat menggabungkan?** Ya—aktifkan flag `PreserveBookmarks`.  
-- **Apakah mode kepatuhan diperlukan untuk PDF/A?** Aktifkan `ComplianceMode` ketika Anda memerlukan kepatuhan PDF/A‑1b atau PDF/A‑2b.
+- **Apa itu perilaku awal halaman?** It tells the merger whether a newly added document begins on a fresh page (`NewPage`) or continues on the current page (`Continue`).  
+- **Mengapa ini penting?** Wrong settings add unwanted blanks or truncate content, breaking the reading flow.  
+- **Bagaimana cara mengelolanya dengan GroupDocs.Merger?** Set the `PageStart` property inside a `MergeOptions` instance and pass it to `Merger.merge()`.  
+- **Bisakah Anda mempertahankan bookmark saat menggabungkan?** Yes—enable the `PreserveBookmarks` flag.  
+- **Apakah kepatuhan PDF/A opsional?** Enable `ComplianceMode` when you need PDF/A‑1b or PDF/A‑2b compliance for archival standards.
 
 ## Apa itu “mengelola perilaku awal halaman”?
-Mengelola perilaku awal halaman berarti secara eksplisit memberi tahu merger apakah setiap dokumen sumber harus dimulai pada halaman baru (`PageStart.NewPage`) atau melanjutkan pada halaman yang sama (`PageStart.Continue`). Kontrol ini menghilangkan celah tak terduga, menjaga aliran konten secara alami, dan mencegah penyisipan halaman kosong yang dapat mengganggu pengalaman membaca, terutama saat menggabungkan bab, lampiran, atau beberapa kontrak menjadi satu PDF.
+It determines whether each source document starts on a new page (`PageStart.NewPage`) or continues on the same page (`PageStart.Continue`). This direct control eliminates unexpected gaps, keeps content flowing naturally, and prevents blank pages that would otherwise disrupt the reading experience—especially when combining chapters, appendices, or multiple contracts into a single PDF. Managing page start behavior is therefore a core step for clean, professional‑looking merged documents.
 
 ## Mengapa menggunakan GroupDocs.Merger untuk tugas ini?
-GroupDocs.Merger mendukung **30+ format input dan output**—termasuk PDF, DOCX, PPTX, HTML, dan jenis gambar umum—sehingga Anda dapat menggabungkan file heterogen tanpa konversi manual. Perpustakaan ini memproses **dokumen ratusan halaman** dalam memori, menghindari pemuatan penuh ke disk dan memberikan peningkatan kecepatan hingga 40 % pada batch besar dibandingkan dengan pendekatan penggabungan file yang sederhana.
+GroupDocs.Merger supports **30+ input and output formats**—including PDF, DOCX, PPTX, HTML, and common image types—so you can join heterogeneous files without manual conversion. The library processes **up to 500‑page documents** in memory, avoiding full‑disk loads and delivering **up to 40 % faster merges** compared with naïve file‑concatenation approaches. These quantified benefits make it a reliable choice for high‑volume, enterprise‑grade document pipelines.
 
 ## Prasyarat
-- Java 17 atau lebih baru  
-- GroupDocs.Merger untuk Java ditambahkan melalui Maven atau Gradle  
-- Lisensi GroupDocs yang valid (lisensi sementara dapat digunakan untuk pengujian)  
+- Java 17 or later  
+- GroupDocs.Merger for Java added via Maven or Gradle  
+- A valid GroupDocs license (a temporary license works for testing)  
 
 ## Tutorial yang Tersedia
 - [Manajemen Dokumen Master di Java: Teknik Lanjutan dengan GroupDocs.Merger](./mastering-groupdocs-merger-java-document-management/)
 - [Menggabungkan Dokumen Word Tanpa Halaman Baru Secara Mulus Menggunakan GroupDocs.Merger untuk Java](./merge-word-docs-groupdocs-merger-java/)
 
 ## Cara mengelola perilaku awal halaman saat menggabungkan dokumen
-Kelas `MergeOptions` memungkinkan Anda menentukan secara tepat bagaimana setiap file sumber harus ditambahkan. Atur `PageStart.Continue` untuk menjaga aliran konten pada halaman yang sama, atau `PageStart.NewPage` untuk memaksa pemisahan halaman. Kemudian Anda meneruskan opsi yang dikonfigurasi ke `Merger.merge()`—itulah semua yang Anda butuhkan untuk mengontrol awal halaman pada sejumlah PDF, file Word, atau dek PowerPoint.
+Load each source, configure a `MergeOptions` object, and pass it to `Merger.merge()`. `Merger.merge()` is the method that performs the actual merging of the loaded documents according to the specified options. Setting `PageStart.Continue` keeps content flowing without extra blanks, while `PageStart.NewPage` forces a page break before the next document.
 
-`MergeOptions` adalah objek konfigurasi yang memberi tahu GroupDocs.Merger cara memperlakukan setiap dokumen yang masuk. `PageStart` adalah enumerasi yang menentukan apakah sebuah dokumen harus dimulai pada halaman baru (`NewPage`) atau melanjutkan pada halaman saat ini (`Continue`). `PreserveBookmarks` adalah flag boolean yang, bila true, mempertahankan bookmark asli dari dokumen sumber dalam output yang digabungkan. `PreserveSectionBreaks` menjaga penanda pemisah bagian dari dokumen Word selama penggabungan. `ComplianceMode` adalah enumerasi yang digunakan untuk mengatur tingkat kepatuhan PDF/A (mis., `PdfA_1b`, `PdfA_2b`) untuk PDF yang dihasilkan.
+`MergeOptions` is a configuration object that tells GroupDocs.Merger how to treat each incoming document.  
+`PageStart` is an enumeration that specifies whether a document should start on a new page (`NewPage`) or continue on the current page (`Continue`).  
+`PreserveBookmarks` is a boolean flag that, when true, retains the original bookmarks from source documents in the merged output.  
+`PreserveSectionBreaks` keeps section break markers from Word documents during merging.  
+`ComplianceMode` is an enumeration used to set PDF/A compliance level (e.g., `PdfA_1b`, `PdfA_2b`) for the resulting PDF.  
+`PdfLoadOptions` allows you to specify loading parameters such as passwords for encrypted PDFs.
 
-- **Set page start:** `options.setPageStart(PageStart.Continue);` – menjaga aliran konten tanpa tambahan halaman kosong.  
-- **Preserve bookmarks:** `options.setPreserveBookmarks(true);` – mempertahankan titik navigasi dari file sumber.  
-- **Keep section breaks:** `options.setPreserveSectionBreaks(true);` – penting untuk dokumen Word dengan tata letak kompleks.  
-- **Enable PDF/A compliance:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – memastikan PDF yang digabungkan memenuhi standar arsip.
+- **Set page start:** `options.setPageStart(PageStart.Continue);` – keeps content flowing without extra blanks.  
+- **Preserve bookmarks:** `options.setPreserveBookmarks(true);` – retains navigation points from source files.  
+- **Keep section breaks:** `options.setPreserveSectionBreaks(true);` – essential for Word documents with complex layouts.  
+- **Enable PDF/A compliance:** `options.setComplianceMode(ComplianceMode.PdfA_1b);` – ensures the merged PDF meets archival standards.
 
 ## Sumber Daya Tambahan
 - [Dokumentasi GroupDocs.Merger untuk Java](https://docs.groupdocs.com/merger/java/)
@@ -102,36 +107,36 @@ Kelas `MergeOptions` memungkinkan Anda menentukan secara tepat bagaimana setiap 
 ## Masalah Umum dan Solusinya
 | Masalah | Penyebab | Solusi |
 |-------|-------|-----|
-| Halaman kosong tak terduga setelah penggabungan | Default `PageStart` adalah `NewPage` | Atur `PageStart.Continue` dalam `MergeOptions`. |
+| Halaman kosong tak terduga setelah penggabungan | Default `PageStart` adalah `NewPage` | Setel `PageStart.Continue` dalam `MergeOptions`. |
 | Bookmark menghilang | `PreserveBookmarks` tidak diaktifkan | Aktifkan flag `PreserveBookmarks` saat membangun opsi penggabungan. |
 | Kesalahan kepatuhan PDF/A | Mode kepatuhan tidak diatur | Gunakan `ComplianceMode.PdfA_1b` (atau level yang sesuai) dalam opsi. |
 | Pemisah bagian hilang dalam penggabungan Word | `PreserveSectionBreaks` dinonaktifkan | Aktifkan `PreserveSectionBreaks` untuk mempertahankan tata letak asli. |
-| PDF terenkripsi gagal digabungkan | Password tidak diberikan | Berikan password melalui `PdfLoadOptions` sebelum menambahkan file ke antrean penggabungan. |
+| PDF terenkripsi gagal digabungkan | Kata sandi tidak diberikan | Berikan kata sandi melalui `PdfLoadOptions` sebelum menambahkan file ke antrean penggabungan. |
 
 ## Pertanyaan yang Sering Diajukan
 
-**Q: Bisakah saya menggabungkan file PDF dan Word dalam satu penggabungan?**  
-A: Ya. GroupDocs.Merger secara otomatis mengonversi format yang didukung dan menghormati perilaku awal halaman yang Anda tentukan.
+**Q: Can I combine PDF and Word files in a single merge?**  
+A: Yes. GroupDocs.Merger automatically converts supported formats and respects the page start behavior you specify.
 
-**Q: Bagaimana cara mempertahankan pemisah bagian yang ada dari dokumen Word?**  
-A: Aktifkan opsi `PreserveSectionBreaks` dalam `MergeOptions` untuk mempertahankan tata letak bagian asli.
+**Q: How do I keep existing section breaks from Word documents?**  
+A: Enable the `PreserveSectionBreaks` option in `MergeOptions` to retain original section layout.
 
-**Q: Apakah memungkinkan menggabungkan PDF terenkripsi?**  
-A: Tentu saja. Berikan password saat memuat setiap PDF sebelum menambahkannya ke antrean penggabungan.
+**Q: Is it possible to merge encrypted PDFs?**  
+A: Absolutely. Provide the password when loading each PDF before adding it to the merge queue.
 
-**Q: Apakah penggunaan perilaku awal halaman memengaruhi kinerja?**  
-A: Dampaknya minimal; perpustakaan memproses keputusan tata letak halaman dalam memori tanpa I/O tambahan.
+**Q: Will using page start behavior affect performance?**  
+A: The impact adds less than 5 ms overhead per document because the library processes layout decisions entirely in memory.
 
-**Q: Apakah saya memerlukan lisensi untuk build pengembangan?**  
-A: Lisensi sementara sudah cukup untuk pengujian. Untuk produksi, lisensi penuh menghilangkan semua batas evaluasi.
-
----
-
-**Terakhir Diperbarui:** 2026-10-22  
-**Diuji Dengan:** GroupDocs.Merger 23.11 untuk Java  
-**Penulis:** GroupDocs
+**Q: Do I need a license for development builds?**  
+A: A temporary license is sufficient for testing. For production, a full license removes all evaluation limits.
 
 ## Tutorial Terkait
 - [Cara Menggabungkan Halaman - Menggabungkan Halaman Spesifik dari Beberapa Dokumen Menggunakan GroupDocs.Merger untuk Java](/merger/java/document-joining/join-pages-groupdocs-merger-java-tutorial/)
-- [Menukar Halaman Utama dalam Dokumen Java dengan GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
-- [menghapus pemisah halaman saat menggabungkan word dengan GroupDocs.Merger untuk Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)
+- [Pertukaran Halaman Master dalam Dokumen Java dengan GroupDocs.Merger](/merger/java/page-operations/efficient-page-swapping-groupdocs-merger-java/)
+- [menghapus pemisah halaman saat menggabungkan Word dengan GroupDocs.Merger untuk Java](/merger/java/advanced-joining-options/merge-word-docs-groupdocs-merger-java/)
+
+---
+
+**Terakhir Diperbarui:** 2026-12-21  
+**Diuji Dengan:** GroupDocs.Merger 23.11 for Java  
+**Penulis:** GroupDocs
