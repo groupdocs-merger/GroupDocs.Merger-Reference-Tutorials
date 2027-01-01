@@ -64,6 +64,37 @@ jobs:
         run: hugo --configDir config/merger --environment production --minify
         
       # Configure AWS credentials
+
+      - name: Pack site
+        run: tar -cf site.tar -C public .
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tar
+          retention-days: 1
+          compression-level: 0
+
+  # Publishing runs on a runner inside the hosting network: since 2026-12-22 the storage
+  # endpoints reject signed requests from outside it. Change the runner without editing
+  # workflows: set the repository variable DEPLOY_${{ fromJSON(vars.DEPLOY_RUNNER_LABELS || '["self-hosted","ceph-deploy"]') }}_LABELS to a JSON value, e.g.
+  # ["self-hosted","ceph-deploy"] (default) or "ubuntu-latest". Pull requests build only.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ fromJSON(vars.DEPLOY_RUNNER_LABELS || '["self-hosted","ceph-deploy"]') }}
+    steps:
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+
+      - name: Unpack site
+        run: |
+          rm -rf public && mkdir public
+          tar -xf site.tar -C public
+
       - name: Sync to Ceph S3
         run: |
           aws s3 sync ./public/ s3://tutorials-groupdocs-com/merger/ \
@@ -84,3 +115,7 @@ jobs:
             -H "X-Api-Key: ${{ secrets.BUNNY_API_KEY }}" \
             --data-urlencode "url=https://tutorials.groupdocs.com/merger" \
             "https://api.dynabic.com/bn/purge?async=true"
+
+      - name: Clean up
+        if: always()
+        run: rm -rf public site.tar
